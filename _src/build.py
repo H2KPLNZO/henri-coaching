@@ -39,14 +39,13 @@ PAGES = {
 }
 URL = {k: v[0] for k, v in PAGES.items()}
 
-CONTACT = f"""<section class="band contact"><div class="wrap">
-<div class="stack"><span class="eyebrow">Prendre contact</span><h1 class="t">Qu'est-ce qui t'amène ?</h1>
-<p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue. Offert et sans engagement.</p></div>
-<div class="stack" style="align-items:flex-start">
-<a class="btn" href="{BOOK}" target="_blank" rel="noopener">Choisir un créneau</a>
-<p class="muted or">(Le lien ne mord pas.)</p>
+CONTACT = f"""<section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
+<span class="eyebrow">Prendre rendez-vous</span><h1 class="t">Qu'est-ce qui t'amène ?</h1>
+<p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue. Offert et sans engagement.</p>
+<div class="resa"><iframe src="{BOOK}" title="Choisir un créneau de 30 minutes avec Henri de Capèle" loading="eager" scrolling="yes"></iframe></div>
+<p class="muted or">Le calendrier ne s'affiche pas ? <a href="{BOOK}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="{LINKEDIN}" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
-<a class="back" href="/" style="color:inherit">← Retour à l'accueil</a></div>
+<a class="back" href="/">← Retour à l'accueil</a>
 </div></section>"""
 
 MENTIONS = f"""<section><div class="wrap stack" style="gap:18px;max-width:760px">
@@ -56,8 +55,8 @@ MENTIONS = f"""<section><div class="wrap stack" style="gap:18px;max-width:760px"
 <h2 class="s">Hébergeur</h2>
 <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. vercel.com</p>
 <h2 class="s">Tes données</h2>
-<p>Ce site ne dépose pas de cookies et ne mesure pas l'audience. Il ne contient pas de formulaire : je ne recueille rien ici.</p>
-<p>La prise de rendez-vous passe par Microsoft Bookings. Ce que tu y indiques (ton nom, ton e-mail) me sert uniquement à te répondre et à préparer notre échange.</p>
+<p>Ce site ne dépose pas de cookies lui-même et ne mesure pas l'audience. Il ne contient pas de formulaire : je ne recueille rien ici.</p>
+<p>Le calendrier de la page contact est fourni par Microsoft Bookings, qui peut déposer ses propres cookies. Ce que tu y indiques (ton nom, ton e-mail) me sert uniquement à te répondre et à préparer notre échange.</p>
 <h2 class="s">Images</h2>
 <p>Les illustrations du site ont été créées avec l'aide d'une intelligence artificielle.</p>
 <div class="cta"><a class="back" href="/">← Retour à l'accueil</a></div>
@@ -84,6 +83,9 @@ img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius
 .bandeau{border:0;background:var(--band);color:var(--band-ink);min-height:0;padding:clamp(28px,6vw,48px)}
 .bandeau .bs{color:var(--band-muted)}
 footer a{color:inherit}
+.resa{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.resa iframe{display:block;width:100%;height:980px;border:0}
+@media (max-width:700px){.resa iframe{height:1150px}.resa{margin-inline:-8px}}
 """
 
 def linkify(s):

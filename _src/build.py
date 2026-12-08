@@ -16,8 +16,8 @@ SUFFIX = " | Henri de Capèle, coach"
 
 # identifiant de la vue dans la maquette -> (adresse, titre, description)
 PAGES = {
-    "accueil": ("/", "Henri de Capèle, coach à Montpellier et à distance",
-        "Tu te sens fatigué. Tu t'ennuies. Et c'est toujours pas ça. Coaching pour entrepreneurs, dirigeants et cadres, à Montpellier et à distance. 30 minutes pour en parler, offertes et sans engagement."),
+    "accueil": ("/", "Henri de Capèle, coach de dirigeants et d'entrepreneurs à Montpellier",
+        "Tu te sens fatigué. Tu t'ennuies. Et c'est toujours pas ça. Coach de dirigeants et d'entrepreneurs, à Montpellier et à distance. 30 minutes pour en parler, offertes et sans engagement."),
     "gout": ("/ennui", "Je m'ennuie, je continue parce que ça paye" + SUFFIX,
         "Ton activité fonctionne, et t'as plus envie. L'envie est toujours là. Ensemble, on regarde ce qui te donne de l'énergie, ce qui t'en prend, et ce dont tu as vraiment envie."),
     "heureux": ("/tout-pour-etre-heureux", "J'ai tout pour être heureux, mais je suis pas heureux" + SUFFIX,
@@ -78,6 +78,8 @@ a.back{display:inline}
 h1.t{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600}
 h2.s{font-size:1.2rem;font-weight:600;margin-top:8px}
 .bloc h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:700;letter-spacing:-.01em}
+.eyebrow{line-height:1.5}
+.cred .liens{font-size:.95rem;color:var(--muted)}
 .cred img.mini{width:96px;min-width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
 img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius:50%;object-fit:cover;border:0;background:none;padding:0;aspect-ratio:1}
 .bandeau{border:0;background:var(--band);color:var(--band-ink);min-height:0;padding:clamp(28px,6vw,48px)}
@@ -103,7 +105,7 @@ def page(key, path, title, desc, content, script="", noindex=False):
     ld = ""
     if key == "accueil":
         ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService",'
-              '"name":"Henri de Capèle, coach","url":"%s/","image":"%s/portrait.webp",'
+              '"name":"Henri de Capèle, coach de dirigeants et d\'entrepreneurs","url":"%s/","image":"%s/portrait.webp",'
               '"description":%s,"areaServed":["Montpellier","France"],'
               '"address":{"@type":"PostalAddress","addressLocality":"Montpellier","addressCountry":"FR"},'
               '"founder":{"@type":"Person","name":"Henri de Capèle","jobTitle":"Coach","sameAs":["%s"]}}</script>\n'
@@ -132,7 +134,7 @@ def page(key, path, title, desc, content, script="", noindex=False):
 <main>
 {content}
 </main>
-<footer><div class="wrap"><span>Henri de Capèle · coach certifié Entreprenance Institut · À Montpellier et à distance</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<footer><div class="wrap"><span>Henri de Capèle · coach de dirigeants et d'entrepreneurs, certifié Entreprenance Institut · À Montpellier et à distance</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
 {script}</body>
 </html>
 """
@@ -162,7 +164,7 @@ def main():
         c = linkify(c)
         assert "data-go" not in c, key
         if key == "accueil":
-            c = c.replace('<span class="eyebrow">Henri de Capèle, coach</span>', '<h1 class="eyebrow">Henri de Capèle, coach</h1>', 1)
+            c = re.sub(r'<span class="eyebrow">(Henri de Capèle, [^<]*)</span>', r'<h1 class="eyebrow">\1</h1>', c, count=1)
             c = c.replace('<h1>Tu te sens fatigué.</h1>', '<h2>Tu te sens fatigué.</h2>').replace("<h1>Tu t'ennuies.</h1>", "<h2>Tu t'ennuies.</h2>")
             c = c.replace('<div class="portrait mini"><b>Photo 1</b>Ton visage (jeudi)</div>',
                           '<img class="mini" src="/portrait.webp" alt="Portrait illustré d\'Henri de Capèle" width="96" height="96">')

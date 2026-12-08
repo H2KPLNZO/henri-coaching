@@ -267,6 +267,8 @@ a.back{display:inline}
 h1.t{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600}
 h2.s{font-size:1.2rem;font-weight:600;margin-top:8px}
 .bloc h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:700;letter-spacing:-.01em}
+.eyebrow{line-height:1.5}
+.cred .liens{font-size:.95rem;color:var(--muted)}
 .cred img.mini{width:96px;min-width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
 img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius:50%;object-fit:cover;border:0;background:none;padding:0;aspect-ratio:1}
 .bandeau{border:0;background:var(--band);color:var(--band-ink);min-height:0;padding:clamp(28px,6vw,48px)}

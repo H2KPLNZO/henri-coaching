@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://henri.decapele.com/sitemap.xml

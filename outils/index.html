@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les outils et la matrice de décision | Henri de Capèle, coach</title>
+<meta name="description" content="Le feu, la réserve, la boussole, la balance : quatre mots qu&#x27;on utilisera ensemble. Et une matrice de décision à essayer sur une activité de ta semaine.">
+<link rel="canonical" href="https://henri.decapele.com/outils">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Henri de Capèle, coach">
+<meta property="og:title" content="Les outils et la matrice de décision | Henri de Capèle, coach">
+<meta property="og:description" content="Le feu, la réserve, la boussole, la balance : quatre mots qu&#x27;on utilisera ensemble. Et une matrice de décision à essayer sur une activité de ta semaine.">
+<meta property="og:url" content="https://henri.decapele.com/outils">
+<link rel="icon" href="/portrait.webp">
+<link rel="preload" href="/polices/PublicSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back brand" href="/">Henri de Capèle</a><a class="btn" href="/contact">On en parle ? · 30 min</a></div></header>
+<main>
+<section style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap stack" style="gap:26px">
+    <span class="eyebrow">Les outils</span>
+    <h1 class="t">Quatre mots qu'on utilisera ensemble</h1>
+    <div class="tools">
+      <div class="tool"><img class="pic" src="/img/sym-feu.jpg" alt="Un feu de camp entouré de pierres" width="320" height="320" loading="lazy"><span class="ic">Le feu</span><p class="muted">L'élan vital.</p><p class="q">Celui qui demeure en toi.</p></div>
+      <div class="tool"><img class="pic" src="/img/sym-A-citerne.jpg" alt="Une citerne en cuivre dont la jauge est presque à zéro" width="320" height="320" loading="lazy"><span class="ic">La réserve</span><p class="muted">L'énergie disponible.</p><p class="q">Qu'est-ce que tu te sens capable de faire avec ce qu'il te reste ?</p></div>
+      <div class="tool"><img class="pic" src="/img/sym-boussole.jpg" alt="Une boussole" width="320" height="320" loading="lazy"><span class="ic">La boussole</span><p class="muted">La direction que je souhaite prendre.</p><p class="q">Vers quoi as-tu envie d'aller ?</p></div>
+      <div class="tool"><img class="pic" src="/img/sym-balance.jpg" alt="Une balance à deux plateaux" width="320" height="320" loading="lazy"><span class="ic">La balance</span><p class="muted">Ce qui me nourrit ou m'épuise.</p><p class="q">Après cette activité, comment te sens-tu ?</p></div>
+    </div>
+  </div>
+</section>
+<section id="essayer">
+  <div class="wrap stack" style="gap:26px">
+    <span class="eyebrow">La matrice de décision</span>
+    <h2>Choisis une activité de ta semaine.</h2>
+    <p class="muted" style="margin-top:-10px">Ça peut être la réunion de lundi, ou le temps que tu as passé hier sur un dossier.</p>
+    <div class="try">
+      <div class="stack" style="gap:24px">
+        <div class="q">
+          <label id="q1">Ta boussole. Est-ce que j'en ai envie ?</label>
+          <div class="seg" role="group" aria-labelledby="q1">
+            <button type="button" id="envie-oui" data-k="envie" data-v="oui" aria-pressed="false">Oui</button>
+            <button type="button" id="envie-non" data-k="envie" data-v="non" aria-pressed="false">Non, pas vraiment</button>
+          </div>
+        </div>
+        <div class="q">
+          <label id="q2">Ta balance. Si je compte le temps, le plaisir, l'énergie et l'argent, est-ce que ça m'apporte plus que ça ne me coûte ?</label>
+          <div class="seg" role="group" aria-labelledby="q2">
+            <button type="button" id="bal-plus" data-k="bal" data-v="plus" aria-pressed="false">Ça m'apporte</button>
+            <button type="button" id="bal-moins" data-k="bal" data-v="moins" aria-pressed="false">Ça me coûte</button>
+          </div>
+        </div>
+        <p class="result" id="result" aria-live="polite">Réponds aux deux questions pour voir dans quelle zone tombe ton activité.</p>
+      </div>
+      <div class="grid" aria-label="Les quatre zones">
+        <span></span><span class="hd plus">Ça m'apporte</span><span class="hd minus">Ça me coûte</span>
+        <span class="rh">J'en ai envie</span>
+        <div class="zone" id="z-genie"><h3>Zone de génie</h3><span class="do">Je garde</span><em>Peu importe l'énergie que j'y mets, ça m'en rapporte plus.</em></div>
+        <div class="zone" id="z-investissement"><h3>Zone d'inves&shy;tissement</h3><span class="do">Je fais ou je collabore, selon ma réserve</span><em>Ça coûte aujourd'hui, le retour vient plus tard.</em></div>
+        <span class="rh">Pas envie</span>
+        <div class="zone" id="z-excellence"><h3>Zone d'excellence</h3><span class="do">Je transmets</span><em>Je le fais très bien, mais je n'en ai pas envie. Je peux y découvrir le plaisir de transmettre.</em></div>
+        <div class="zone" id="z-epuisement"><h3>Zone d'épuisement</h3><span class="do">Je me sépare</span><em>Attention, sables mouvants : plus je veux y être efficace, plus je m'y enfonce, et ça aspire mon énergie.</em></div>
+      </div>
+    </div>
+    <p class="muted" style="max-width:66ch">Si c'est une activité dont tu veux te séparer, regarde ce qui doit encore être fait. Est-ce que tu pourrais en automatiser une partie, ou la déléguer ?</p>
+  <div class="cta"><a class="btn" href="/contact">On en parle ? · 30 min</a><a class="back" href="/">← Retour à l'accueil</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Henri de Capèle · coach certifié Entreprenance Institut · À Montpellier et à distance</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<script src="/js/matrice.js" defer></script>
+</body>
+</html>

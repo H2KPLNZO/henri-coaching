@@ -272,3 +272,6 @@ img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius
 .bandeau{border:0;background:var(--band);color:var(--band-ink);min-height:0;padding:clamp(28px,6vw,48px)}
 .bandeau .bs{color:var(--band-muted)}
 footer a{color:inherit}
+.resa{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.resa iframe{display:block;width:100%;height:980px;border:0}
+@media (max-width:700px){.resa iframe{height:1150px}.resa{margin-inline:-8px}}

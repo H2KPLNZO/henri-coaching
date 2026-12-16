@@ -86,7 +86,7 @@ Cal("init", "rdv", {{origin: "https://app.cal.com"}});
     if (c.length) config.raison = c;
     boite.innerHTML = "";
     Cal.ns.rdv("inline", {{elementOrSelector: "#cal-rdv", config: config, calLink: "{CAL}"}});
-    Cal.ns.rdv("ui", {{theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {{light: {{"cal-brand": "#BF6118"}}}}}});
+    Cal.ns.rdv("ui", {{theme: "auto", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {{light: {{"cal-brand": "#BF6118", "cal-bg": "#F2F4F3", "cal-bg-default": "#F2F4F3"}}, dark: {{"cal-brand": "#EC9550", "cal-brand-text": "#1A0F06", "cal-bg": "#0F191C", "cal-bg-default": "#0F191C"}}}}}});
   }}
   liste.addEventListener("click", function (e) {{
     var b = e.target.closest("button"); if (!b) return;
@@ -142,7 +142,7 @@ img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius
 .bandeau{border:0;background:var(--band);color:var(--band-ink);min-height:0;padding:clamp(28px,6vw,48px)}
 .bandeau .bs{color:var(--band-muted)}
 footer a{color:inherit}
-.resa{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.resa{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .resa{min-height:520px}
 .resa iframe{display:block;width:100%;border:0}
 @media (max-width:700px){.resa{margin-inline:-8px}}

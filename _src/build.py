@@ -10,7 +10,17 @@ import os, re, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src")
 BASE = "https://henri.decapele.com"
-BOOK = "https://bookings.cloud.microsoft/book/HenrideCapleCapL@cap-l.fr/"
+CAL = "henri-de-capele/30min"   # page de rendez-vous Cal.com
+BOOK = "https://cal.com/" + CAL
+# phrases de « Tu te reconnais ? » -> page de rendez-vous avec la raison déjà cochée
+# (question Cal.com d'identifiant « raison », choix = la phrase mot pour mot)
+RAISONS = {
+    "epuise": "Je me sens épuisé. Je ne sais pas trop pourquoi.",
+    "ennui": "Je m'ennuie. J'ai plus envie. J'ai l'impression d'être devenu un robot en pilote automatique.",
+    "heureux": "Ma boîte fonctionne bien, j'ai une maison qui me plaît. J'ai tout fait pour être heureux. Et pourtant.",
+    "arranger": "J'essaie d'arranger tout le monde. C'est épuisant.",
+    "mail": "Je relis un mail six fois avant de l'envoyer.",
+}
 LINKEDIN = "https://www.linkedin.com/in/henridecapele"
 SUFFIX = " | Henri de Capèle, coach"
 
@@ -39,11 +49,31 @@ PAGES = {
 }
 URL = {k: v[0] for k, v in PAGES.items()}
 
-CONTACT = f"""<section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
-<span class="eyebrow">Prendre rendez-vous</span><h1 class="t">Qu'est-ce qui t'amène ?</h1>
-<p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue. Offert et sans engagement.</p>
-<div class="resa"><iframe src="{BOOK}" title="Choisir un créneau de 30 minutes avec Henri de Capèle" loading="eager" scrolling="yes"></iframe></div>
-<p class="muted or">Le calendrier ne s'affiche pas ? <a href="{BOOK}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+def contact(raison=None):
+    """Page de rendez-vous ; avec une raison, la phrase cliquée est rappelée et cochée dans le calendrier."""
+    import json, urllib.parse
+    if raison:
+        phrase = RAISONS[raison]
+        tete = f'<p class="sitq">« {phrase} »</p>\n<h1 class="t">Tu veux en parler ?</h1>'
+        lien = BOOK + "?raison=" + urllib.parse.quote(phrase)
+        config = {"layout": "month_view", "raison": phrase}
+    else:
+        tete = '<span class="eyebrow">Prendre rendez-vous</span><h1 class="t">Qu\'est-ce qui t\'amène ?</h1>'
+        lien = BOOK
+        config = {"layout": "month_view"}
+    cfg = json.dumps(config, ensure_ascii=False)
+    return f"""<section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
+{tete}
+<p class="offert">Offert et sans engagement.</p>
+<p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue.</p>
+<div class="resa" id="cal-rdv"></div>
+<script>
+(function (C, A, L) {{ let p = function (a, ar) {{ a.q.push(ar); }}; let d = C.document; C.Cal = C.Cal || function () {{ let cal = C.Cal; let ar = arguments; if (!cal.loaded) {{ cal.ns = {{}}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }} if (ar[0] === L) {{ const api = function () {{ p(api, arguments); }}; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") {{ cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); }} else p(cal, ar); return; }} p(cal, ar); }}; }})(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "rdv", {{origin: "https://app.cal.com"}});
+Cal.ns.rdv("inline", {{elementOrSelector: "#cal-rdv", config: {cfg}, calLink: "{CAL}"}});
+Cal.ns.rdv("ui", {{theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {{light: {{"cal-brand": "#BF6118"}}}}}});
+</script>
+<p class="muted or">Le calendrier ne s'affiche pas ? <a href="{html.escape(lien, quote=True)}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="{LINKEDIN}" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
 <a class="back" href="/">← Retour à l'accueil</a>
 </div></section>"""
@@ -56,7 +86,7 @@ MENTIONS = f"""<section><div class="wrap stack" style="gap:18px;max-width:760px"
 <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. vercel.com</p>
 <h2 class="s">Tes données</h2>
 <p>Ce site ne dépose pas de cookies lui-même. Il compte les visites avec Vercel Web Analytics, sans cookie et sans identifier personne : je vois seulement combien de personnes passent, et sur quelles pages. Il ne contient pas de formulaire : je ne recueille rien d'autre ici.</p>
-<p>Le calendrier de la page contact est fourni par Microsoft Bookings, qui peut déposer ses propres cookies. Ce que tu y indiques (ton nom, ton e-mail) me sert uniquement à te répondre et à préparer notre échange.</p>
+<p>Le calendrier de la page contact est fourni par Cal.com, qui peut déposer ses propres cookies. Ce que tu y indiques (ton nom, ton e-mail) me sert uniquement à te répondre et à préparer notre échange.</p>
 <h2 class="s">Images</h2>
 <p>Les illustrations du site ont été créées avec l'aide d'une intelligence artificielle.</p>
 <div class="cta"><a class="back" href="/">← Retour à l'accueil</a></div>
@@ -90,8 +120,11 @@ img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius
 .bandeau .bs{color:var(--band-muted)}
 footer a{color:inherit}
 .resa{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.resa iframe{display:block;width:100%;height:980px;border:0}
-@media (max-width:700px){.resa iframe{height:1150px}.resa{margin-inline:-8px}}
+.resa{min-height:520px}
+.resa iframe{display:block;width:100%;border:0}
+@media (max-width:700px){.resa{margin-inline:-8px}}
+.offert{margin:0;font-weight:700;font-size:1.15rem;color:var(--ember)}
+.sitq{margin:0;font:italic 500 1.08rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px}
 """
 
 ERREUR = """<section><div class="wrap stack" style="gap:20px;max-width:760px">
@@ -177,7 +210,7 @@ def main():
     for key, (path, title, desc) in PAGES.items():
         c = views[key]
         if key == "contact":
-            c = CONTACT
+            c = contact()
         c = linkify(c)
         assert "data-go" not in c, key
         if key == "accueil":
@@ -203,6 +236,9 @@ def main():
 
     write("mentions-legales/index.html", page("mentions", "/mentions-legales", "Mentions légales" + SUFFIX,
           "Mentions légales et confidentialité du site d'Henri de Capèle, coach à Montpellier.", MENTIONS, noindex=True))
+
+    for r in RAISONS:
+        write(f"contact/{r}/index.html", page("contact", "/contact", PAGES["contact"][1], PAGES["contact"][2], contact(r), noindex=True))
 
     write("404.html", page("erreur", "/404", "Page introuvable" + SUFFIX,
           "Cette page n'existe pas ou n'existe plus.", ERREUR, noindex=True))

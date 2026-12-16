@@ -282,4 +282,5 @@ footer a{color:inherit}
 .resa{min-height:520px}
 .resa iframe{display:block;width:100%;border:0}
 @media (max-width:700px){.resa{margin-inline:-8px}}
+.offert{margin:0;font-weight:700;font-size:1.15rem;color:var(--ember)}
 .sitq{margin:0;font:italic 500 1.08rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px}

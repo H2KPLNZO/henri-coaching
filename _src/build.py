@@ -64,7 +64,8 @@ def contact(raison=None):
     cfg = json.dumps(config, ensure_ascii=False)
     return f"""<section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
 {tete}
-<p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue. Offert et sans engagement.</p>
+<p class="offert">Offert et sans engagement.</p>
+<p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue.</p>
 <div class="resa" id="cal-rdv"></div>
 <script>
 (function (C, A, L) {{ let p = function (a, ar) {{ a.q.push(ar); }}; let d = C.document; C.Cal = C.Cal || function () {{ let cal = C.Cal; let ar = arguments; if (!cal.loaded) {{ cal.ns = {{}}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }} if (ar[0] === L) {{ const api = function () {{ p(api, arguments); }}; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") {{ cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); }} else p(cal, ar); return; }} p(cal, ar); }}; }})(window, "https://app.cal.com/embed/embed.js", "init");
@@ -122,6 +123,7 @@ footer a{color:inherit}
 .resa{min-height:520px}
 .resa iframe{display:block;width:100%;border:0}
 @media (max-width:700px){.resa{margin-inline:-8px}}
+.offert{margin:0;font-weight:700;font-size:1.15rem;color:var(--ember)}
 .sitq{margin:0;font:italic 500 1.08rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px}
 """
 

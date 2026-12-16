@@ -262,6 +262,7 @@ img{max-width:100%}
 .sits a{display:block;text-decoration:none;font:italic 500 1.08rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px 44px 16px 16px;position:relative}
 .sits a::after{content:"\2192";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--ember)}
 .sits a:hover,.more a:hover{border-color:var(--ember)}
+.sits p{margin:0;font:italic 500 1.08rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px}
 a.back{display:inline}
 .top a.brand{text-decoration:none;color:var(--ink)}
 h1.t{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600}

@@ -27,18 +27,44 @@
 <header class="top"><div class="wrap"><a class="back brand" href="/">Henri de Capèle</a><a class="btn" href="/contact">On en parle ? · 30 min</a></div></header>
 <main>
 <section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
-<p class="sitq">« Je m'ennuie. J'ai plus envie. J'ai l'impression d'être devenu un robot en pilote automatique. »</p>
 <h1 class="t">Tu veux en parler ?</h1>
 <p class="offert">Offert et sans engagement.</p>
 <p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue.</p>
+<ul class="sits raisons" id="raisons">
+<li><button type="button" aria-pressed="false">« Je me sens épuisé. Je ne sais pas trop pourquoi. »</button></li>
+<li><button type="button" aria-pressed="true">« Je m'ennuie. J'ai plus envie. J'ai l'impression d'être devenu un robot en pilote automatique. »</button></li>
+<li><button type="button" aria-pressed="false">« Ma boîte fonctionne bien, j'ai une maison qui me plaît. J'ai tout fait pour être heureux. Et pourtant. »</button></li>
+<li><button type="button" aria-pressed="false">« J'essaie d'arranger tout le monde. C'est épuisant. »</button></li>
+<li><button type="button" aria-pressed="false">« Je relis un mail six fois avant de l'envoyer. »</button></li>
+</ul>
+<p class="muted or" style="margin-top:-6px">Tu peux en choisir plusieurs, ou aucune.</p>
 <div class="resa" id="cal-rdv"></div>
 <script>
 (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 Cal("init", "rdv", {origin: "https://app.cal.com"});
-Cal.ns.rdv("inline", {elementOrSelector: "#cal-rdv", config: {"layout": "month_view", "raison": "Je m'ennuie. J'ai plus envie. J'ai l'impression d'être devenu un robot en pilote automatique."}, calLink: "henri-de-capele/30min"});
-Cal.ns.rdv("ui", {theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#BF6118"}}});
+(function () {
+  var liste = document.getElementById("raisons"), boite = document.getElementById("cal-rdv"), attente;
+  function choisies() {
+    return Array.prototype.map.call(liste.querySelectorAll('button[aria-pressed="true"]'), function (b) {
+      return b.textContent.replace(/^« *| *»$/g, "");
+    });
+  }
+  function afficher() {
+    var config = {layout: "month_view"}, c = choisies();
+    if (c.length) config.raison = c;
+    boite.innerHTML = "";
+    Cal.ns.rdv("inline", {elementOrSelector: "#cal-rdv", config: config, calLink: "henri-de-capele/30min"});
+    Cal.ns.rdv("ui", {theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#BF6118"}}});
+  }
+  liste.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    clearTimeout(attente); attente = setTimeout(afficher, 700);
+  });
+  afficher();
+})();
 </script>
-<p class="muted or">Le calendrier ne s'affiche pas ? <a href="https://cal.com/henri-de-capele/30min?raison=Je%20m%27ennuie.%20J%27ai%20plus%20envie.%20J%27ai%20l%27impression%20d%27%C3%AAtre%20devenu%20un%20robot%20en%20pilote%20automatique." target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+<p class="muted or">Le calendrier ne s'affiche pas ? <a href="https://cal.com/henri-de-capele/30min" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
 <a class="back" href="/">← Retour à l'accueil</a>
 </div></section>

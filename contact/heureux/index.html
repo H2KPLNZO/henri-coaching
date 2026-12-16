@@ -54,7 +54,7 @@ Cal("init", "rdv", {origin: "https://app.cal.com"});
     if (c.length) config.raison = c;
     boite.innerHTML = "";
     Cal.ns.rdv("inline", {elementOrSelector: "#cal-rdv", config: config, calLink: "henri-de-capele/30min"});
-    Cal.ns.rdv("ui", {theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#BF6118"}}});
+    Cal.ns.rdv("ui", {theme: "auto", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#BF6118", "cal-bg": "#F2F4F3", "cal-bg-default": "#F2F4F3"}, dark: {"cal-brand": "#EC9550", "cal-brand-text": "#1A0F06", "cal-bg": "#0F191C", "cal-bg-default": "#0F191C"}}});
   }
   liste.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;

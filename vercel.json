@@ -1,15 +1,28 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/",
+      "source": "/:path*",
       "has": [
         {
           "type": "host",
           "value": "atypik.decapele.com"
         }
       ],
-      "destination": "/atypik/index.html"
+      "destination": "https://henri.decapele.com/",
+      "permanent": false
     },
+    {
+      "source": "/atypik/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/atypik/(.*)",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
     {
       "source": "/",
       "destination": "/henri/index.html"

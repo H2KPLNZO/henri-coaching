@@ -28,8 +28,14 @@
 <section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
 <span class="eyebrow">Prendre rendez-vous</span><h1 class="t">Qu'est-ce qui t'amène ?</h1>
 <p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue. Offert et sans engagement.</p>
-<div class="resa"><iframe src="https://bookings.cloud.microsoft/book/HenrideCapleCapL@cap-l.fr/" title="Choisir un créneau de 30 minutes avec Henri de Capèle" loading="eager" scrolling="yes"></iframe></div>
-<p class="muted or">Le calendrier ne s'affiche pas ? <a href="https://bookings.cloud.microsoft/book/HenrideCapleCapL@cap-l.fr/" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+<div class="resa" id="cal-rdv"></div>
+<script>
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "rdv", {origin: "https://app.cal.com"});
+Cal.ns.rdv("inline", {elementOrSelector: "#cal-rdv", config: {"layout": "month_view"}, calLink: "henri-de-capele/30min"});
+Cal.ns.rdv("ui", {theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#BF6118"}}});
+</script>
+<p class="muted or">Le calendrier ne s'affiche pas ? <a href="https://cal.com/henri-de-capele/30min" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
 <a class="back" href="/">← Retour à l'accueil</a>
 </div></section>

@@ -279,5 +279,7 @@ img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius
 .bandeau .bs{color:var(--band-muted)}
 footer a{color:inherit}
 .resa{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.resa iframe{display:block;width:100%;height:980px;border:0}
-@media (max-width:700px){.resa iframe{height:1150px}.resa{margin-inline:-8px}}
+.resa{min-height:520px}
+.resa iframe{display:block;width:100%;border:0}
+@media (max-width:700px){.resa{margin-inline:-8px}}
+.sitq{margin:0;font:italic 500 1.08rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px}

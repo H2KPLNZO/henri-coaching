@@ -15,6 +15,11 @@
       "source": "/atypik/:path*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/atypik/(.*)",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

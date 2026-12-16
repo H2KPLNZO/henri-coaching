@@ -50,30 +50,50 @@ PAGES = {
 URL = {k: v[0] for k, v in PAGES.items()}
 
 def contact(raison=None):
-    """Page de rendez-vous ; avec une raison, la phrase cliquée est rappelée et cochée dans le calendrier."""
-    import json, urllib.parse
+    """Page de rendez-vous : les phrases en boutons à choisir (plusieurs possibles), puis le calendrier Cal.com
+    qui reçoit le choix dans la question d'identifiant « raison »."""
     if raison:
-        phrase = RAISONS[raison]
-        tete = f'<p class="sitq">« {phrase} »</p>\n<h1 class="t">Tu veux en parler ?</h1>'
-        lien = BOOK + "?raison=" + urllib.parse.quote(phrase)
-        config = {"layout": "month_view", "raison": phrase}
+        tete = '<h1 class="t">Tu veux en parler ?</h1>'
     else:
         tete = '<span class="eyebrow">Prendre rendez-vous</span><h1 class="t">Qu\'est-ce qui t\'amène ?</h1>'
-        lien = BOOK
-        config = {"layout": "month_view"}
-    cfg = json.dumps(config, ensure_ascii=False)
+    boutons = "\n".join(
+        f'<li><button type="button" aria-pressed="{"true" if k == raison else "false"}">« {v} »</button></li>'
+        for k, v in RAISONS.items())
     return f"""<section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
 {tete}
 <p class="offert">Offert et sans engagement.</p>
 <p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue.</p>
+<ul class="sits raisons" id="raisons">
+{boutons}
+</ul>
+<p class="muted or" style="margin-top:-6px">Tu peux en choisir plusieurs, ou aucune.</p>
 <div class="resa" id="cal-rdv"></div>
 <script>
 (function (C, A, L) {{ let p = function (a, ar) {{ a.q.push(ar); }}; let d = C.document; C.Cal = C.Cal || function () {{ let cal = C.Cal; let ar = arguments; if (!cal.loaded) {{ cal.ns = {{}}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }} if (ar[0] === L) {{ const api = function () {{ p(api, arguments); }}; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") {{ cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); }} else p(cal, ar); return; }} p(cal, ar); }}; }})(window, "https://app.cal.com/embed/embed.js", "init");
 Cal("init", "rdv", {{origin: "https://app.cal.com"}});
-Cal.ns.rdv("inline", {{elementOrSelector: "#cal-rdv", config: {cfg}, calLink: "{CAL}"}});
-Cal.ns.rdv("ui", {{theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {{light: {{"cal-brand": "#BF6118"}}}}}});
+(function () {{
+  var liste = document.getElementById("raisons"), boite = document.getElementById("cal-rdv"), attente;
+  function choisies() {{
+    return Array.prototype.map.call(liste.querySelectorAll('button[aria-pressed="true"]'), function (b) {{
+      return b.textContent.replace(/^« *| *»$/g, "");
+    }});
+  }}
+  function afficher() {{
+    var config = {{layout: "month_view"}}, c = choisies();
+    if (c.length) config.raison = c;
+    boite.innerHTML = "";
+    Cal.ns.rdv("inline", {{elementOrSelector: "#cal-rdv", config: config, calLink: "{CAL}"}});
+    Cal.ns.rdv("ui", {{theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {{light: {{"cal-brand": "#BF6118"}}}}}});
+  }}
+  liste.addEventListener("click", function (e) {{
+    var b = e.target.closest("button"); if (!b) return;
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    clearTimeout(attente); attente = setTimeout(afficher, 700);
+  }});
+  afficher();
+}})();
 </script>
-<p class="muted or">Le calendrier ne s'affiche pas ? <a href="{html.escape(lien, quote=True)}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+<p class="muted or">Le calendrier ne s'affiche pas ? <a href="{BOOK}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="{LINKEDIN}" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
 <a class="back" href="/">← Retour à l'accueil</a>
 </div></section>"""
@@ -124,6 +144,10 @@ footer a{color:inherit}
 .resa iframe{display:block;width:100%;border:0}
 @media (max-width:700px){.resa{margin-inline:-8px}}
 .offert{margin:0;font-weight:700;font-size:1.15rem;color:var(--ember)}
+.sits.raisons button{padding:14px 44px 14px 16px}
+.sits.raisons button::after{content:"";width:20px;height:20px;border:2px solid var(--line);border-radius:6px;box-sizing:border-box}
+.sits.raisons button[aria-pressed="true"]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 12%,var(--surface))}
+.sits.raisons button[aria-pressed="true"]::after{content:"\\2713";border-color:var(--ember);background:var(--ember);color:#fff;font:700 14px/16px var(--body);text-align:center}
 .sitq{margin:0;font:italic 500 1.08rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:16px}
 """
 

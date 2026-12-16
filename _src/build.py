@@ -93,6 +93,13 @@ footer a{color:inherit}
 @media (max-width:700px){.resa iframe{height:1150px}.resa{margin-inline:-8px}}
 """
 
+ERREUR = """<section><div class="wrap stack" style="gap:20px;max-width:760px">
+<span class="eyebrow">Page introuvable</span>
+<h1 class="t">Cette page n'existe pas, ou n'existe plus.</h1>
+<p>Ce n'est pas grave. Le reste du site est là.</p>
+<div class="cta"><a class="btn" href="/contact">On en parle ? · 30 min</a><a class="back" href="/">← Retour à l'accueil</a></div>
+</div></section>"""
+
 def linkify(s):
     """Les boutons de navigation de la maquette deviennent de vrais liens."""
     def rep(m):
@@ -142,7 +149,7 @@ def page(key, path, title, desc, content, script="", noindex=False):
 <main>
 {content}
 </main>
-<footer><div class="wrap"><span>Henri de Capèle · coach de dirigeants et d'entrepreneurs, certifié Entreprenance Institut · À Montpellier et à distance</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<footer><div class="wrap"><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut · À Montpellier et à distance</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
 {script}</body>
 </html>
 """
@@ -194,6 +201,9 @@ def main():
 
     write("mentions-legales/index.html", page("mentions", "/mentions-legales", "Mentions légales" + SUFFIX,
           "Mentions légales et confidentialité du site d'Henri de Capèle, coach à Montpellier.", MENTIONS, noindex=True))
+
+    write("404.html", page("erreur", "/404", "Page introuvable" + SUFFIX,
+          "Cette page n'existe pas ou n'existe plus.", ERREUR, noindex=True))
 
     urls = [v[0] for v in PAGES.values()]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

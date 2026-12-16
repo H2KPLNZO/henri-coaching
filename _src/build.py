@@ -33,7 +33,7 @@ PAGES = {
     "outils": ("/outils", "Les outils et la matrice de décision" + SUFFIX,
         "Le feu, la réserve, la boussole, la balance : quatre mots qu'on utilisera ensemble. Et une matrice de décision à essayer sur une activité de ta semaine."),
     "qui": ("/qui-je-suis", "Qui je suis" + SUFFIX,
-        "25 ans d'entrepreneuriat, d'abord dans un grand groupe, puis cofondateur de plusieurs start-up. Coach certifié par l'Entreprenance Institut, à Montpellier et à distance."),
+        "Entrepreneur et coach d'entrepreneurs. Pendant 25 ans, ma passion, c'était l'innovation et les nouvelles technologies. Ma méthode : je pars de ton énergie. À Montpellier et à distance."),
     "contact": ("/contact", "On en parle ? 30 minutes, offertes et sans engagement" + SUFFIX,
         "Choisis un créneau de 30 minutes, au téléphone ou en visio, pour parler de ce qui t'amène. Offert et sans engagement."),
 }
@@ -82,6 +82,9 @@ h2.s{font-size:1.2rem;font-weight:600;margin-top:8px}
 .cred .liens{font-size:.95rem;color:var(--muted)}
 .cred img.mini{width:96px;min-width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
 img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius:50%;object-fit:cover;border:0;background:none;padding:0;aspect-ratio:1}
+.testi details{margin-top:8px;font-size:.92rem}
+.testi summary{cursor:pointer;color:var(--muted);text-decoration:underline}
+.testi details p{margin-top:8px;font-style:italic}
 .bandeau{border:0;background:var(--band);color:var(--band-ink);min-height:0;padding:clamp(28px,6vw,48px)}
 .bandeau .bs{color:var(--band-muted)}
 footer a{color:inherit}

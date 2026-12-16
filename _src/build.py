@@ -128,6 +128,11 @@ def page(key, path, title, desc, content, script="", noindex=False):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
+<meta property="og:image" content="{BASE}/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une rivière dans la brume. Tu te sens fatigué. Tu t'ennuies. Henri de Capèle, coach de dirigeants et d'entrepreneurs.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/portrait.webp">
 <link rel="preload" href="/polices/PublicSans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">

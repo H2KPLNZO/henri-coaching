@@ -59,14 +59,17 @@ def contact(raison=None):
     boutons = "\n".join(
         f'<li><button type="button" aria-pressed="{"true" if k == raison else "false"}">« {v} »</button></li>'
         for k, v in RAISONS.items())
+    # par le bouton « On en parle ? » : le calendrier tout de suite, la question vient dans le formulaire Cal.com
+    choix = (f'''<ul class="sits raisons" id="raisons">
+{boutons}
+</ul>
+<p class="muted or" style="margin-top:-6px">Tu peux en choisir plusieurs, ou aucune.</p>''' if raison
+             else '<ul id="raisons" hidden></ul>')
     return f"""<section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
 {tete}
 <p class="offert">Offert et sans engagement.</p>
 <p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue.</p>
-<ul class="sits raisons" id="raisons">
-{boutons}
-</ul>
-<p class="muted or" style="margin-top:-6px">Tu peux en choisir plusieurs, ou aucune.</p>
+{choix}
 <div class="resa" id="cal-rdv"></div>
 <script>
 (function (C, A, L) {{ let p = function (a, ar) {{ a.q.push(ar); }}; let d = C.document; C.Cal = C.Cal || function () {{ let cal = C.Cal; let ar = arguments; if (!cal.loaded) {{ cal.ns = {{}}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }} if (ar[0] === L) {{ const api = function () {{ p(api, arguments); }}; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") {{ cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); }} else p(cal, ar); return; }} p(cal, ar); }}; }})(window, "https://app.cal.com/embed/embed.js", "init");

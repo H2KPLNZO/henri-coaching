@@ -55,7 +55,7 @@ MENTIONS = f"""<section><div class="wrap stack" style="gap:18px;max-width:760px"
 <h2 class="s">Hébergeur</h2>
 <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. vercel.com</p>
 <h2 class="s">Tes données</h2>
-<p>Ce site ne dépose pas de cookies lui-même et ne mesure pas l'audience. Il ne contient pas de formulaire : je ne recueille rien ici.</p>
+<p>Ce site ne dépose pas de cookies lui-même. Il compte les visites avec Vercel Web Analytics, sans cookie et sans identifier personne : je vois seulement combien de personnes passent, et sur quelles pages. Il ne contient pas de formulaire : je ne recueille rien d'autre ici.</p>
 <p>Le calendrier de la page contact est fourni par Microsoft Bookings, qui peut déposer ses propres cookies. Ce que tu y indiques (ton nom, ton e-mail) me sert uniquement à te répondre et à préparer notre échange.</p>
 <h2 class="s">Images</h2>
 <p>Les illustrations du site ont été créées avec l'aide d'une intelligence artificielle.</p>
@@ -144,7 +144,8 @@ def page(key, path, title, desc, content, script="", noindex=False):
 <link rel="icon" href="/portrait.webp">
 <link rel="preload" href="/polices/PublicSans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-{ld}</head>
+{ld}<script defer src="/_vercel/insights/script.js"></script>
+</head>
 <body>
 <header class="top"><div class="wrap"><a class="back brand" href="/">Henri de Capèle</a><a class="btn" href="/contact">On en parle ? · 30 min</a></div></header>
 <main>

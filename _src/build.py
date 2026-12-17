@@ -140,7 +140,8 @@ h2.s{font-size:1.2rem;font-weight:600;margin-top:8px}
 .bloc h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:700;letter-spacing:-.01em}
 .eyebrow{line-height:1.5}
 .cred .liens{font-size:.95rem;color:var(--muted)}
-.cred img.mini{width:96px;min-width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
+img.photoqui{display:block;width:100%;height:auto;border-radius:16px}
+.cred img.mini{width:112px;min-width:112px;height:112px;border-radius:50%;object-fit:cover;display:block}
 img.portrait{display:block;width:220px;height:220px;max-width:100%;border-radius:50%;object-fit:cover;border:0;background:none;padding:0;aspect-ratio:1}
 .testi details{margin-top:8px;font-size:.92rem}
 .testi summary{cursor:pointer;color:var(--muted);text-decoration:underline}
@@ -250,7 +251,7 @@ def main():
             c = re.sub(r'<span class="eyebrow">(Henri de Capèle, [^<]*)</span>', r'<h1 class="eyebrow">\1</h1>', c, count=1)
             c = c.replace('<h1>Tu te sens fatigué.</h1>', '<h2>Tu te sens fatigué.</h2>').replace("<h1>Tu t'ennuies.</h1>", "<h2>Tu t'ennuies.</h2>")
             c = c.replace('<div class="portrait mini"><b>Photo 1</b>Ton visage (jeudi)</div>',
-                          '<img class="mini" src="/portrait.webp" alt="Portrait illustré d\'Henri de Capèle" width="96" height="96">')
+                          '<img class="mini" src="/img/henri-accueil.webp" alt="Henri de Capèle, souriant" width="112" height="112">')
             c = re.sub(r'<span class="ph">.*?</span>', "", c, count=1, flags=re.S)
         else:
             # le premier titre de la page devient son titre principal

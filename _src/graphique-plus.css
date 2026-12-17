@@ -129,3 +129,5 @@ header .cta{animation:none}
 .frise .entretien summary::-webkit-details-marker{display:none}
 .frise .entretien summary:before{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#B95B43;color:#fff;font-size:21px;line-height:1;font-weight:700}
 .frise .entretien details[open] summary:before{content:"−"}
+
+.frise .question-ee{font-size:1.35em;font-weight:750;font-style:italic;color:#2949C7;line-height:1.25;margin:14px 0 10px}

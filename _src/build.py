@@ -141,8 +141,12 @@ def methode(corps):
                   r'<div class="temps entretien">(<span class="chip">.*?</span><p>.*?</p>)\s*(<ol class="chemin durees">.*?</ol>)</div>\s*</section>\s*$',
                   debut, flags=re.S)
     assert m, "bloc « Concrètement » : structure inattendue"
+    # la question d'Entreprenance (mots donnés par Henri), juste sous le titre de l'entretien
+    ee = m.group(2)
+    assert ee.count('</span><p>') == 1
+    ee = ee.replace('</span><p>', '</span><p class="question-ee">Qui es-tu dans ce que tu fais ?</p><p>')
     frise = (f'<section class="story concret"><ol class="frise">\n<li>{m.group(1)}</li>\n'
-             f'<li><div class="temps entretien">{m.group(2)}<details><summary>Voir les cinq temps de l\'entretien</summary>{m.group(3)}</details></div></li>\n'
+             f'<li><div class="temps entretien">{ee}<details><summary>Voir les cinq temps de l\'entretien</summary>{m.group(3)}</details></div></li>\n'
              f'<li><div class="temps accomp"><span class="chip">L\'accompagnement</span>{quatre}</div></li>\n</ol></section>')
     o = o[:o.index(fin)]
     o = re.sub(r'^<main class="inner">', '', re.sub(r'<svg[^>]*class="motifs".*?</svg>', '', o, count=1, flags=re.S))

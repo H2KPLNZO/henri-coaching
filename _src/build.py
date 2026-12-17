@@ -81,10 +81,15 @@ Cal("init", "rdv", {{origin: "https://app.cal.com"}});
       return b.textContent.replace(/^« *| *»$/g, "");
     }});
   }}
+  function lienSecours(c) {{
+    var secours = document.getElementById("cal-secours");
+    if (secours) secours.href = "{BOOK}" + (c.length ? "?" + c.map(function (x) {{ return "raison=" + encodeURIComponent(x); }}).join("&") : "");
+  }}
   function afficher() {{
     var config = {{layout: "month_view"}}, c = choisies();
     if (c.length) config.raison = c;
     boite.innerHTML = "";
+    lienSecours(c);
     Cal.ns.rdv("inline", {{elementOrSelector: "#cal-rdv", config: config, calLink: "{CAL}"}});
     Cal.ns.rdv("ui", {{theme: "auto", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {{light: {{"cal-brand": "#BF6118", "cal-bg": "#F2F4F3", "cal-bg-default": "#F2F4F3"}}, dark: {{"cal-brand": "#EC9550", "cal-brand-text": "#1A0F06", "cal-bg": "#0F191C", "cal-bg-default": "#0F191C"}}}}}});
   }}
@@ -94,9 +99,10 @@ Cal("init", "rdv", {{origin: "https://app.cal.com"}});
     clearTimeout(attente); attente = setTimeout(afficher, 700);
   }});
   afficher();
+  document.addEventListener("DOMContentLoaded", function () {{ lienSecours(choisies()); }});
 }})();
 </script>
-<p class="muted or">Le calendrier ne s'affiche pas ? <a href="{BOOK}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+<p class="muted or">Le calendrier ne s'affiche pas ? <a id="cal-secours" href="{BOOK}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="{LINKEDIN}" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
 <a class="back" href="/">← Retour à l'accueil</a>
 </div></section>"""

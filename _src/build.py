@@ -39,7 +39,7 @@ PAGES = {
     "autres": ("/les-autres-d-abord", "Je pense d'abord aux autres" + SUFFIX,
         "Tu relis un mail six fois avant de l'envoyer. Tu réponds « ce que tu veux ». Ensemble, on prend le temps d'écouter ce dont tu as envie, et on regarde où tu voudrais poser une limite."),
     "comment": ("/comment-ca-se-passe", "Comment ça se passe : étapes et tarifs" + SUFFIX,
-        "On commence par 30 minutes pour parler de ce qui t'amène. Puis l'entretien Entreprenance (650 €) et, si tu veux continuer, une à deux séances par mois."),
+        "On commence par 30 minutes pour parler de ce qui t'amène. Puis l'Entretien Entreprenance (650 €) et, si tu veux continuer, une à deux séances par mois."),
     "outils": ("/outils", "Les outils et la matrice de décision" + SUFFIX,
         "Le feu, la réserve, la boussole, la balance : quatre mots qu'on utilisera ensemble. Et une matrice de décision à essayer sur une activité de ta semaine."),
     "qui": ("/qui-je-suis", "Qui je suis" + SUFFIX,

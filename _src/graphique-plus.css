@@ -105,3 +105,27 @@ header .cta{animation:none}
 .retour{max-width:1220px;margin:auto;padding:18px 5vw 0;font-weight:750;font-size:15px}
 .retour a{text-decoration:none;color:#2949C7}
 .retour a:hover{text-decoration:underline}
+
+/* Page « Ma méthode » (17/12) : le titre des outils garde l'allure d'un titre de page */
+#ma-methode #outils{scroll-margin-top:20px}
+.inner .pagehead h2.titre{font-size:clamp(34px,5.6vw,72px);line-height:1.04;letter-spacing:-.06em;color:#B95B43;margin:15px 0;max-width:18ch}
+/* #outils est maintenant un bloc dans la page : mêmes règles que quand c'était l'identifiant de la page */
+.en-savoir{margin-top:18px;font-size:15px}
+.en-savoir a{color:#2949C7;text-decoration:underline;text-underline-offset:3px}
+/* Frise de « Ma méthode » : 30 min, Entretien (détail au clic), accompagnement */
+.frise{list-style:none;margin:0;padding:0}
+.frise>li{position:relative;margin-left:9px;padding:0 0 44px 30px;border-left:3px solid #E8CDA5}
+.frise>li:last-child{border-left-color:transparent;padding-bottom:0}
+.frise>li:before{content:"";position:absolute;left:-12px;top:5px;width:21px;height:21px;border-radius:50%;background:#2949C7;box-shadow:0 0 0 5px #F8F3E9}
+.frise>li:nth-child(2):before{background:#B95B43}
+.frise>li:nth-child(3):before{background:#242830}
+.frise .temps{margin:0}
+.frise .accomp .chip{background:#242830;margin-bottom:22px}
+.frise .entretien details{margin-top:6px}
+.frise .entretien summary{font-weight:750;color:#B95B43}
+.frise .entretien details[open] summary{margin-bottom:18px}
+.frise .statement{margin-bottom:0}
+.frise .entretien summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;text-decoration:none}
+.frise .entretien summary::-webkit-details-marker{display:none}
+.frise .entretien summary:before{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#B95B43;color:#fff;font-size:21px;line-height:1;font-weight:700}
+.frise .entretien details[open] summary:before{content:"−"}

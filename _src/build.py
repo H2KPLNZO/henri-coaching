@@ -114,9 +114,9 @@ def methode(corps):
     """« Ma méthode » : « Comment ça se passe » et « Les outils » réunis.
     Demande d'Henri (17/12) : une frise en trois temps, les 30 minutes, l'Entretien Entreprenance
     (ses cinq temps se déroulent au clic, mais restent dans la page pour Google), puis l'accompagnement
-    avec ses quatre étapes ; ensuite les outils, et les tarifs à la fin.
+    avec ses étapes ; ensuite les outils, et les tarifs à la fin.
     Mots ajoutés : le libellé du « + » et l'étiquette « L'accompagnement » ; « Par quoi commencer »
-    devient « Tes besoins » (proposition, en attente de sa réponse). Titre « Concrètement » retiré."""
+    n'est pas affichée (trois étapes, en attente de sa réponse). Titre « Concrètement » retiré."""
     c, o = corps["comment-ca-se-passe"], corps["outils"]
     fin, etapes, concret, tarifs = '<section class="end">', '<ol class="chemin">', '<section class="story concret">', '<div class="pricing">'
     for x in (fin, etapes, concret, tarifs):
@@ -130,9 +130,12 @@ def methode(corps):
     a = '<div class="pagehead"><span>Le chemin</span>'
     assert tete.count(a) == 1
     tete = tete.replace(a, '<div class="pagehead"><span>Ma méthode</span>')
-    a = '<h3>Par quoi commencer</h3>'
-    assert quatre.count(a) == 1
-    quatre = quatre.replace(a, '<h3>Tes besoins</h3>')
+    # trois étapes : « Par quoi commencer » (et sa phrase « On voit ensemble par quoi commencer. ») reste
+    # dans graphique-corps.html mais n'est pas affichée ici, en attendant la décision d'Henri
+    quatre, n = re.subn(r'<li>(?:(?!</li>).)*<h3>Par quoi commencer</h3>.*?</li>\n?', '', quatre, flags=re.S)
+    a = '<span class="step-index" aria-hidden="true">04</span>'
+    assert n == 1 and quatre.count(a) == 1 and quatre.count('<li>') == 3
+    quatre = quatre.replace(a, '<span class="step-index" aria-hidden="true">03</span>')
     m = re.search(r'<section class="story concret"><h2>Concrètement</h2>\s*(<div class="temps">.*?</div>)\s*'
                   r'<div class="temps entretien">(<span class="chip">.*?</span><p>.*?</p>)\s*(<ol class="chemin durees">.*?</ol>)</div>\s*</section>\s*$',
                   debut, flags=re.S)

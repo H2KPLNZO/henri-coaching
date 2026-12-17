@@ -130,12 +130,13 @@ def methode(corps):
     a = '<div class="pagehead"><span>Le chemin</span>'
     assert tete.count(a) == 1
     tete = tete.replace(a, '<div class="pagehead"><span>Ma méthode</span>')
-    # trois étapes : « Par quoi commencer » (et sa phrase « On voit ensemble par quoi commencer. ») reste
-    # dans graphique-corps.html mais n'est pas affichée ici, en attendant la décision d'Henri
-    quatre, n = re.subn(r'<li>(?:(?!</li>).)*<h3>Par quoi commencer</h3>.*?</li>\n?', '', quatre, flags=re.S)
-    a = '<span class="step-index" aria-hidden="true">04</span>'
-    assert n == 1 and quatre.count(a) == 1 and quatre.count('<li>') == 3
-    quatre = quatre.replace(a, '<span class="step-index" aria-hidden="true">03</span>')
+    # quatre étapes, titres en « ton / tes » : la troisième, « Par quoi commencer », devient « Tes engagements »
+    # (proposition à valider par Henri) ; l'ancienne reste dans graphique-corps.html
+    for a, b in (('<h3>Le bilan</h3>', '<h3>Ton bilan</h3>'),
+                 ('<h3>Par quoi commencer</h3><p>On voit ensemble par quoi commencer.</p>',
+                  '<h3>Tes engagements</h3><p>On regarde ce que tu ne peux pas lâcher tout de suite.</p>')):
+        assert quatre.count(a) == 1, a
+        quatre = quatre.replace(a, b)
     m = re.search(r'<section class="story concret"><h2>Concrètement</h2>\s*(<div class="temps">.*?</div>)\s*'
                   r'<div class="temps entretien">(<span class="chip">.*?</span><p>.*?</p>)\s*(<ol class="chemin durees">.*?</ol>)</div>\s*</section>\s*$',
                   debut, flags=re.S)

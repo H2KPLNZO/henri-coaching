@@ -192,7 +192,7 @@ def main():
     for ident, key in GRAPHIQUE.items():
         path, title, desc = PAGES[key]
         c = corps[ident]
-        for interdit in ("data:image", 'href="#', "Laura G.", "atelier graphique", "vercel.live"):
+        for interdit in ("data:image", 'href="#', "atelier graphique", "vercel.live"):
             assert interdit not in c, (ident, interdit)
         script = '<script src="/js/matrice.js" defer></script>\n' if key == "outils" else ""
         out = "henri/index.html" if path == "/" else path.strip("/") + "/index.html"

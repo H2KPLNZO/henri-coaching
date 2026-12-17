@@ -40,20 +40,21 @@ PAGES = {
         "Tu fais tout toi-même, souvent tard le soir. Ensemble, on regarde où tu voudrais poser une limite, et on trie ce que tu gardes, ce que tu transmets, ce dont tu te sépares."),
     "autres": ("/les-autres-d-abord", "Je pense d'abord aux autres" + SUFFIX,
         "Tu relis un mail six fois avant de l'envoyer. Tu réponds « ce que tu veux ». Ensemble, on prend le temps d'écouter ce dont tu as envie, et on regarde où tu voudrais poser une limite."),
-    "comment": ("/comment-ca-se-passe", "Comment ça se passe : étapes et tarifs" + SUFFIX,
-        "On commence par 30 minutes pour parler de ce qui t'amène. Puis l'Entretien Entreprenance (650 €) et, si tu veux continuer, une à deux séances par mois."),
-    "outils": ("/outils", "Les outils et la matrice de décision" + SUFFIX,
-        "Le feu, la réserve, la boussole, la balance : quatre mots qu'on utilisera ensemble. Et une matrice de décision à essayer sur une activité de ta semaine."),
+    "methode": ("/ma-methode", "Ma méthode : comment ça se passe, les outils, les tarifs" + SUFFIX,
+        "Comment ça se passe avec moi : le bilan, tes envies, par quoi commencer, tes outils. Quatre mots qu'on utilisera ensemble, une matrice de décision à essayer, et les tarifs."),
     "qui": ("/qui-je-suis", "Qui je suis" + SUFFIX,
         "Entrepreneur et coach d'entrepreneurs. Pendant 25 ans, ma passion, c'était l'innovation et les nouvelles technologies. Ma méthode : je pars de ton énergie. À Montpellier et à distance."),
     "contact": ("/contact", "On en parle ? 30 minutes, offertes et sans engagement" + SUFFIX,
         "Choisis un créneau de 30 minutes, au téléphone ou en visio, pour parler de ce qui t'amène. Offert et sans engagement."),
 }
 URL = {k: v[0] for k, v in PAGES.items()}
+# anciennes vues « comment » et « outils » : réunies dans la page « Ma méthode » (17/12)
+URL["comment"] = "/ma-methode"
+URL["outils"] = "/ma-methode#outils"
 
 
 # identifiant de page dans graphique-corps.html -> clé de PAGES
-GRAPHIQUE = {"accueil": "accueil", "qui-je-suis": "qui", "comment-ca-se-passe": "comment", "outils": "outils"}
+GRAPHIQUE = {"accueil": "accueil", "qui-je-suis": "qui"}
 SITUATIONS = ("gout", "heureux", "epuise", "oui", "autres")
 
 def contact(raison=None, motifs=""):
@@ -108,6 +109,26 @@ def erreur(motifs):
     return f"""<main class="inner">{motifs}<div class="pagehead"><span>Page introuvable</span><h1>Cette page n'existe pas, ou n'existe plus.</h1></div>
 <section class="story"><p>Ce n'est pas grave. Le reste du site est là.</p></section>
 <section class="end"><a class="cta" href="/contact">On en parle ? · 30 min</a>   <a href="/">← Retour à l'accueil</a></section></main>"""
+
+def methode(corps):
+    """« Ma méthode » : « Comment ça se passe » et « Les outils » réunis, sans texte nouveau.
+    Ordre : les quatre étapes, les outils et la matrice, puis le concret et les tarifs."""
+    c, o = corps["comment-ca-se-passe"], corps["outils"]
+    fin = '<section class="end">'
+    coupe = '<section class="story concret">'
+    assert c.count(coupe) == 1 and c.count(fin) == 1 and o.count(fin) == 1
+    haut, bas = c[:c.index(coupe)], c[c.index(coupe):c.index(fin)]
+    pied = c[c.index(fin):]
+    a = '<div class="pagehead"><span>Le chemin</span>'
+    assert haut.count(a) == 1
+    haut = haut.replace(a, '<div class="pagehead"><span>Ma méthode</span>')
+    o = o[:o.index(fin)]
+    o = re.sub(r'^<main class="inner">', '', re.sub(r'<svg[^>]*class="motifs".*?</svg>', '', o, count=1, flags=re.S))
+    t = re.search(r'<div class="pagehead"><span>(.*?)</span><h1>(.*?)</h1></div>', o)
+    o = o.replace(t.group(0), f'<div class="pagehead"><span>{t.group(1)}</span><h2 class="titre">{t.group(2)}</h2></div>')
+    for interdit in ("data:image", 'href="#', "atelier graphique", "vercel.live"):
+        assert interdit not in c + o, interdit
+    return f'{haut}<div id="outils">{o}</div>{bas}{pied}'
 
 def situation(vue, motifs):
     """Une ancienne page de situation, rhabillée avec les classes du design graphique (textes inchangés)."""
@@ -186,7 +207,7 @@ def main():
     write("js/matrice.js", lire("matrice.js"))
 
     corps = dict(re.findall(r'<!-- page:([\w-]+) -->\n(.*?)\n(?=\n<!-- page:|$)', lire("graphique-corps.html"), flags=re.S))
-    assert set(GRAPHIQUE) | {"mentions-legales"} == set(corps), set(corps)
+    assert set(GRAPHIQUE) | {"mentions-legales", "comment-ca-se-passe", "outils"} == set(corps), set(corps)
     motifs = re.search(r'<svg[^>]*class="motifs".*?</svg>', corps["mentions-legales"], flags=re.S).group(0)
     anciennes = dict(re.findall(r'<div class="view" id="v-(\w+)"(?: hidden)?>\n(.*?)\n?</div>(?=\n<div class="view"|\s*$)', lire("maquette-corps.html"), flags=re.S))
 
@@ -195,9 +216,13 @@ def main():
         c = corps[ident]
         for interdit in ("data:image", 'href="#', "atelier graphique", "vercel.live"):
             assert interdit not in c, (ident, interdit)
-        script = '<script src="/js/matrice.js" defer></script>\n' if key == "outils" else ""
+        script = ""
         out = "henri/index.html" if path == "/" else path.strip("/") + "/index.html"
         write(out, page(key, path, title, desc, c, script, ident=ident))
+
+    path, title, desc = PAGES["methode"]
+    write("ma-methode/index.html", page("methode", path, title, desc, methode(corps),
+          '<script src="/js/matrice.js" defer></script>\n', ident="ma-methode"))
 
     for key in SITUATIONS:
         path, title, desc = PAGES[key]

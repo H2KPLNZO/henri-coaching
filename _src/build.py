@@ -112,8 +112,11 @@ def erreur(motifs):
 
 def methode(corps):
     """« Ma méthode » : « Comment ça se passe » et « Les outils » réunis.
-    Ordre donné par Henri (17/12) : les 30 minutes, l'Entretien Entreprenance, puis le bilan, les envies,
-    les outils ; les tarifs à la fin. Seul ajout : le titre « L'accompagnement » avant les quatre étapes."""
+    Demande d'Henri (17/12) : une frise en trois temps, les 30 minutes, l'Entretien Entreprenance
+    (ses cinq temps se déroulent au clic, mais restent dans la page pour Google), puis l'accompagnement
+    avec ses quatre étapes ; ensuite les outils, et les tarifs à la fin.
+    Mots ajoutés : le libellé du « + » et l'étiquette « L'accompagnement » ; « Par quoi commencer »
+    devient « Tes décisions » (proposition, en attente de sa réponse). Titre « Concrètement » retiré."""
     c, o = corps["comment-ca-se-passe"], corps["outils"]
     fin, etapes, concret, tarifs = '<section class="end">', '<ol class="chemin">', '<section class="story concret">', '<div class="pricing">'
     for x in (fin, etapes, concret, tarifs):
@@ -127,14 +130,23 @@ def methode(corps):
     a = '<div class="pagehead"><span>Le chemin</span>'
     assert tete.count(a) == 1
     tete = tete.replace(a, '<div class="pagehead"><span>Ma méthode</span>')
+    a = '<h3>Par quoi commencer</h3>'
+    assert quatre.count(a) == 1
+    quatre = quatre.replace(a, '<h3>Tes décisions</h3>')
+    m = re.search(r'<section class="story concret"><h2>Concrètement</h2>\s*(<div class="temps">.*?</div>)\s*'
+                  r'<div class="temps entretien">(<span class="chip">.*?</span><p>.*?</p>)\s*(<ol class="chemin durees">.*?</ol>)</div>\s*</section>\s*$',
+                  debut, flags=re.S)
+    assert m, "bloc « Concrètement » : structure inattendue"
+    frise = (f'<section class="story concret"><ol class="frise">\n<li>{m.group(1)}</li>\n'
+             f'<li><div class="temps entretien">{m.group(2)}<details><summary>Voir les cinq temps de l\'entretien</summary>{m.group(3)}</details></div></li>\n'
+             f'<li><div class="temps accomp"><span class="chip">L\'accompagnement</span>{quatre}</div></li>\n</ol></section>')
     o = o[:o.index(fin)]
     o = re.sub(r'^<main class="inner">', '', re.sub(r'<svg[^>]*class="motifs".*?</svg>', '', o, count=1, flags=re.S))
     t = re.search(r'<div class="pagehead"><span>(.*?)</span><h1>(.*?)</h1></div>', o)
     o = o.replace(t.group(0), f'<div class="pagehead"><span>{t.group(1)}</span><h2 class="titre">{t.group(2)}</h2></div>')
     for interdit in ("data:image", 'href="#', "atelier graphique", "vercel.live"):
         assert interdit not in c + o, interdit
-    return (f'{tete}{debut}<h2 class="suite">L\'accompagnement</h2>{quatre}'
-            f'<div id="outils">{o}</div>{prix}{pied}')
+    return f'{tete}{frise}<div id="outils">{o}</div>{prix}{pied}'
 
 def situation(vue, motifs):
     """Une ancienne page de situation, rhabillée avec les classes du design graphique (textes inchangés)."""

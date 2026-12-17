@@ -49,7 +49,7 @@ Cal("init", "rdv", {origin: "https://app.cal.com"});
     boite.innerHTML = "";
     lienSecours(c);
     Cal.ns.rdv("inline", {elementOrSelector: "#cal-rdv", config: config, calLink: "henri-de-capele/30min"});
-    Cal.ns.rdv("ui", {theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#2949C7", "cal-bg": "#FFFDF7", "cal-bg-default": "#FFFDF7"}, dark: {"cal-brand": "#2949C7", "cal-bg": "#FFFDF7", "cal-bg-default": "#FFFDF7"}}});
+    Cal.ns.rdv("ui", {theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#2949C7", "cal-brand-emphasis": "#1F3AA6", "cal-brand-text": "#FFFFFF", "cal-bg": "#FFFDF7", "cal-bg-default": "#FFFDF7", "cal-bg-emphasis": "#E8CDA5", "cal-bg-subtle": "#F1E2C8", "cal-bg-muted": "#F8F3E9", "cal-border": "#D8BC92", "cal-border-subtle": "#E8CDA5", "cal-border-emphasis": "#B95B43", "cal-border-booker": "#FFFDF7", "cal-text": "#242830", "cal-text-emphasis": "#242830", "cal-text-default": "#242830", "cal-text-subtle": "#6B5E4E", "cal-text-muted": "#9A8B76"}, dark: {"cal-brand": "#2949C7", "cal-brand-emphasis": "#1F3AA6", "cal-brand-text": "#FFFFFF", "cal-bg": "#FFFDF7", "cal-bg-default": "#FFFDF7", "cal-bg-emphasis": "#E8CDA5", "cal-bg-subtle": "#F1E2C8", "cal-bg-muted": "#F8F3E9", "cal-border": "#D8BC92", "cal-border-subtle": "#E8CDA5", "cal-border-emphasis": "#B95B43", "cal-border-booker": "#FFFDF7", "cal-text": "#242830", "cal-text-emphasis": "#242830", "cal-text-default": "#242830", "cal-text-subtle": "#6B5E4E", "cal-text-muted": "#9A8B76"}}});
   }
   liste.addEventListener("change", function () { clearTimeout(attente); attente = setTimeout(afficher, 700); });
   afficher();

@@ -206,7 +206,8 @@ def page(key, path, title, desc, content, script="", noindex=False, ident=None):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Une rivière dans la brume. Tu te sens fatigué. Tu t'ennuies. Henri de Capèle, entrepreneur et coach.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/portrait.webp">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icone-180.png">
 {preload}<link rel="stylesheet" href="/css/site.css">
 {ld}<script defer src="/_vercel/insights/script.js"></script>
 </head>

@@ -59,12 +59,12 @@ Cal("init", "rdv", {origin: "https://app.cal.com"});
     clearTimeout(attente); attente = setTimeout(afficher, 700);
   });
   afficher();
+  setTimeout(function () { if (!boite.querySelector("iframe")) document.getElementById("cal-souci").hidden = false; }, 8000);
   document.addEventListener("DOMContentLoaded", function () { lienSecours(choisies()); });
 })();
 </script>
-<p class="muted or">Le calendrier ne s'affiche pas ? <a id="cal-secours" href="https://cal.com/henri-de-capele/30min" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+<p class="muted or" id="cal-souci" hidden>Le calendrier ne s'affiche pas ? <a id="cal-secours" href="https://cal.com/henri-de-capele/30min" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
-<a class="back" href="/">← Retour à l'accueil</a>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut · À Montpellier et à distance</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>

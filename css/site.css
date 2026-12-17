@@ -184,3 +184,16 @@ header .cta{animation:none}
 .matrix article.selected{border:2px solid var(--zc);background:color-mix(in srgb,var(--zc) 30%,#fffdf7);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--zc) 25%,transparent)}
 .matrix article.dim{opacity:.6}
 #matrix-help{font-weight:750;color:#2949C7}
+
+/* Qui je suis : lecture plus calme (une taille de lecture, tout à gauche ; « trop gentil » et « effondré » gardent leur style) */
+#qui-je-suis .prose .bio-line{font-size:clamp(18px,2vw,21px);line-height:1.6;margin:0 0 18px;max-width:62ch}
+#qui-je-suis .prose .narrative:nth-child(even){margin-left:0;max-width:62ch}
+#qui-je-suis .prose .quiet{margin-left:0;font-size:clamp(18px,2vw,21px);margin-bottom:6px;padding-left:16px;border-left:3px solid #E8CDA5}
+#qui-je-suis .prose .quiet+.narrative,#qui-je-suis .prose .quiet+.impact{margin-top:22px}
+#qui-je-suis .prose .impact-2{font-size:clamp(28px,4.7vw,57px);font-weight:800;letter-spacing:-.055em;line-height:1.1;margin:40px 0;max-width:20ch}
+#qui-je-suis .prose .impact-9{font-size:clamp(32px,5.5vw,68px);font-weight:800;letter-spacing:-.055em;line-height:1.1;margin:40px 0 40px 8%;max-width:20ch}
+#qui-je-suis .prose .impact-15{font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.35;color:#242830;max-width:62ch;margin:28px 0;border-bottom:0;border-left:5px solid #2949C7;padding:0 0 0 18px}
+#qui-je-suis .prose .impact-15 .mot{display:inline-block;font-size:1.28em;font-weight:800;letter-spacing:-.04em;line-height:1;transform:rotate(-3deg);margin:0 .08em}
+#qui-je-suis .prose .impact-15 .mot.r{color:#B95B43}
+#qui-je-suis .prose .impact-15 .mot.e{color:#2949C7}
+#qui-je-suis .prose .impact-17{font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.15;transform:rotate(-1deg);margin:34px 0 14px;max-width:20ch}

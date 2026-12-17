@@ -99,12 +99,12 @@ Cal("init", "rdv", {{origin: "https://app.cal.com"}});
     clearTimeout(attente); attente = setTimeout(afficher, 700);
   }});
   afficher();
+  setTimeout(function () {{ if (!boite.querySelector("iframe")) document.getElementById("cal-souci").hidden = false; }}, 8000);
   document.addEventListener("DOMContentLoaded", function () {{ lienSecours(choisies()); }});
 }})();
 </script>
-<p class="muted or">Le calendrier ne s'affiche pas ? <a id="cal-secours" href="{BOOK}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+<p class="muted or" id="cal-souci" hidden>Le calendrier ne s'affiche pas ? <a id="cal-secours" href="{BOOK}" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
 <p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="{LINKEDIN}" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
-<a class="back" href="/">← Retour à l'accueil</a>
 </div></section>"""
 
 MENTIONS = f"""<section><div class="wrap stack" style="gap:18px;max-width:760px">

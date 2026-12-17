@@ -116,7 +116,7 @@ def methode(corps):
     (ses cinq temps se déroulent au clic, mais restent dans la page pour Google), puis l'accompagnement
     avec ses quatre étapes ; ensuite les outils, et les tarifs à la fin.
     Mots ajoutés : le libellé du « + » et l'étiquette « L'accompagnement » ; « Par quoi commencer »
-    devient « Tes décisions » (proposition, en attente de sa réponse). Titre « Concrètement » retiré."""
+    devient « Tes besoins » (proposition, en attente de sa réponse). Titre « Concrètement » retiré."""
     c, o = corps["comment-ca-se-passe"], corps["outils"]
     fin, etapes, concret, tarifs = '<section class="end">', '<ol class="chemin">', '<section class="story concret">', '<div class="pricing">'
     for x in (fin, etapes, concret, tarifs):
@@ -132,7 +132,7 @@ def methode(corps):
     tete = tete.replace(a, '<div class="pagehead"><span>Ma méthode</span>')
     a = '<h3>Par quoi commencer</h3>'
     assert quatre.count(a) == 1
-    quatre = quatre.replace(a, '<h3>Tes décisions</h3>')
+    quatre = quatre.replace(a, '<h3>Tes besoins</h3>')
     m = re.search(r'<section class="story concret"><h2>Concrètement</h2>\s*(<div class="temps">.*?</div>)\s*'
                   r'<div class="temps entretien">(<span class="chip">.*?</span><p>.*?</p>)\s*(<ol class="chemin durees">.*?</ol>)</div>\s*</section>\s*$',
                   debut, flags=re.S)

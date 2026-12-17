@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>On en parle ? 30 minutes, offertes et sans engagement | Henri de Capèle, coach</title>
 <meta name="description" content="Choisis un créneau de 30 minutes, au téléphone ou en visio, pour parler de ce qui t&#x27;amène. Offert et sans engagement.">
 <meta name="robots" content="noindex">
@@ -19,62 +20,55 @@
 <meta property="og:image:alt" content="Une rivière dans la brume. Tu te sens fatigué. Tu t'ennuies. Henri de Capèle, entrepreneur et coach.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/portrait.webp">
-<link rel="preload" href="/polices/PublicSans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="back brand" href="/">Henri de Capèle</a><a class="btn" href="/contact">On en parle ? · 30 min</a></div></header>
-<main>
-<section style="padding-block:clamp(28px,5vw,48px)"><div class="wrap stack" style="gap:16px;max-width:900px">
-<h1 class="t">Tu veux en parler ?</h1>
-<p class="offert">Offert et sans engagement.</p>
-<p class="muted">On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue.</p>
-<ul class="sits raisons" id="raisons">
-<li><button type="button" aria-pressed="false">« Je me sens épuisé. Je ne sais pas trop pourquoi. »</button></li>
-<li><button type="button" aria-pressed="false">« Je m'ennuie. J'ai plus envie. J'ai l'impression d'être devenu un robot en pilote automatique. »</button></li>
-<li><button type="button" aria-pressed="false">« Ma boîte fonctionne bien, j'ai une maison qui me plaît. J'ai tout fait pour être heureux. Et pourtant. »</button></li>
-<li><button type="button" aria-pressed="false">« J'essaie d'arranger tout le monde. C'est épuisant. »</button></li>
-<li><button type="button" aria-pressed="true">« Je relis un mail six fois avant de l'envoyer. »</button></li>
-</ul>
-<p class="muted or" style="margin-top:-6px">Tu peux en choisir plusieurs, ou aucune.</p>
-<div class="resa" id="cal-rdv"></div>
+<header><a href="/">Henri de Capèle</a><a class="cta" href="/contact">On en parle ? · 30 min</a></header>
+<div id="contact">
+<main class="inner"><svg aria-hidden="true" class="motifs" preserveAspectRatio="none" viewBox="0 0 1100 2600" xmlns="http://www.w3.org/2000/svg"><path d="M 850 250 A 210 210 0 0 1 1270 250 Z" fill="#2949C7" opacity=".10"></path><path d="M -120 494.0 Q 70 338.0 240 520.0 T 520 572.0" fill="none" opacity=".23" stroke="#B95B43" stroke-width="3"></path><path d="M -100 832.0 L 160 728.0000000000001 L 70 1066.0 Z" fill="#E8CDA5" opacity=".48"></path><path d="M 930 1092.0 v -110 a 100 100 0 0 1 200 0 v 110 Z" fill="none" opacity=".19" stroke="#2949C7" stroke-width="3"></path><circle cx="1060" cy="1508.0" fill="#B95B43" opacity=".10" r="120"></circle><circle cx="925" cy="1638.0" fill="#2949C7" opacity=".12" r="24"></circle><path d="M -120 1872.0 C 50 1690.0 170 2028.0 340 1819.9999999999998" fill="none" opacity=".20" stroke="#2949C7" stroke-width="3"></path><path d="M 900 2184.0 L 1160 2028.0 L 1110 2366.0 Z" fill="#B95B43" opacity=".10"></path><path d="M -120 2496.0 A 180 180 0 0 1 240 2496.0 Z" fill="#E8CDA5" opacity=".35"></path></svg><div class="pagehead"><h1>Tu veux en parler ?</h1></div>
+<section class="story"><b>Offert et sans engagement.</b>
+<p>On en parle pendant 30 minutes, au téléphone ou en visio. Même si ta question est encore floue.</p>
+<div class="choices" id="raisons">
+<label><input type="checkbox" value="Je me sens épuisé. Je ne sais pas trop pourquoi.">« Je me sens épuisé. Je ne sais pas trop pourquoi. »</label>
+<label><input type="checkbox" value="Je m&#x27;ennuie. J&#x27;ai plus envie. J&#x27;ai l&#x27;impression d&#x27;être devenu un robot en pilote automatique.">« Je m'ennuie. J'ai plus envie. J'ai l'impression d'être devenu un robot en pilote automatique. »</label>
+<label><input type="checkbox" value="Ma boîte fonctionne bien, j&#x27;ai une maison qui me plaît. J&#x27;ai tout fait pour être heureux. Et pourtant.">« Ma boîte fonctionne bien, j'ai une maison qui me plaît. J'ai tout fait pour être heureux. Et pourtant. »</label>
+<label><input type="checkbox" value="J&#x27;essaie d&#x27;arranger tout le monde. C&#x27;est épuisant.">« J'essaie d'arranger tout le monde. C'est épuisant. »</label>
+<label><input type="checkbox" value="Je relis un mail six fois avant de l&#x27;envoyer." checked>« Je relis un mail six fois avant de l'envoyer. »</label>
+</div>
+<p>Tu peux en choisir plusieurs, ou aucune.</p>
+<div class="calendar" id="cal-rdv"></div>
 <script>
 (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 Cal("init", "rdv", {origin: "https://app.cal.com"});
 (function () {
   var liste = document.getElementById("raisons"), boite = document.getElementById("cal-rdv"), attente;
   function choisies() {
-    return Array.prototype.map.call(liste.querySelectorAll('button[aria-pressed="true"]'), function (b) {
-      return b.textContent.replace(/^« *| *»$/g, "");
-    });
+    return Array.prototype.map.call(liste.querySelectorAll("input:checked"), function (c) { return c.value; });
   }
   function lienSecours(c) {
     var secours = document.getElementById("cal-secours");
     if (secours) secours.href = "https://cal.com/henri-de-capele/30min" + (c.length ? "?" + c.map(function (x) { return "raison=" + encodeURIComponent(x); }).join("&") : "");
   }
   function afficher() {
-    var config = {layout: "month_view"}, c = choisies();
+    var config = {layout: "month_view", theme: "light"}, c = choisies();
     if (c.length) config.raison = c;
     boite.innerHTML = "";
     lienSecours(c);
     Cal.ns.rdv("inline", {elementOrSelector: "#cal-rdv", config: config, calLink: "henri-de-capele/30min"});
-    Cal.ns.rdv("ui", {theme: "auto", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#BF6118", "cal-bg": "#F2F4F3", "cal-bg-default": "#F2F4F3"}, dark: {"cal-brand": "#EC9550", "cal-brand-text": "#1A0F06", "cal-bg": "#0F191C", "cal-bg-default": "#0F191C"}}});
+    Cal.ns.rdv("ui", {theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: {light: {"cal-brand": "#2949C7", "cal-bg": "#FFFDF7", "cal-bg-default": "#FFFDF7"}, dark: {"cal-brand": "#2949C7", "cal-bg": "#FFFDF7", "cal-bg-default": "#FFFDF7"}}});
   }
-  liste.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
-    clearTimeout(attente); attente = setTimeout(afficher, 700);
-  });
+  liste.addEventListener("change", function () { clearTimeout(attente); attente = setTimeout(afficher, 700); });
   afficher();
   setTimeout(function () { if (!boite.querySelector("iframe")) document.getElementById("cal-souci").hidden = false; }, 8000);
   document.addEventListener("DOMContentLoaded", function () { lienSecours(choisies()); });
 })();
 </script>
-<p class="muted or" id="cal-souci" hidden>Le calendrier ne s'affiche pas ? <a id="cal-secours" href="https://cal.com/henri-de-capele/30min" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
-<p class="muted or">Tu préfères m'écrire deux lignes d'abord ? <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
-</div></section>
-</main>
-<footer><div class="wrap"><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<p id="cal-souci" hidden>Le calendrier ne s'affiche pas ? <a class="booking" id="cal-secours" href="https://cal.com/henri-de-capele/30min" target="_blank" rel="noopener">Ouvre-le dans un nouvel onglet</a> (le lien ne mord pas).</p>
+<p>Tu préfères m'écrire deux lignes d'abord ? <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
+</section>
+<section class="end"><a href="/">← Retour à l'accueil</a></section></main>
+</div>
+<footer><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="https://www.linkedin.com/in/henridecapele" target="_blank" rel="noopener">LinkedIn</a></span></footer>
 </body>
 </html>

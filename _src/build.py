@@ -134,7 +134,7 @@ def methode(corps):
     # (proposition à valider par Henri) ; l'ancienne reste dans graphique-corps.html
     for a, b in (('<h3>Le bilan</h3>', '<h3>Ton bilan</h3>'),
                  ('<h3>Par quoi commencer</h3><p>On voit ensemble par quoi commencer.</p>',
-                  '<h3>Tes engagements</h3><p>On regarde ce que tu ne peux pas lâcher tout de suite.</p>')):
+                  '<h3>Tes engagements</h3><p>On regarde à quoi tu as dit oui, et la place que ça prend dans tes semaines.</p>')):
         assert quatre.count(a) == 1, a
         quatre = quatre.replace(a, b)
     m = re.search(r'<section class="story concret"><h2>Concrètement</h2>\s*(<div class="temps">.*?</div>)\s*'

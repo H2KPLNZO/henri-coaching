@@ -14,11 +14,6 @@ header .cta{animation:none}
 #accueil .question p:nth-child(4){font-size:clamp(35px,4.4vw,58px);font-weight:750;border-radius:60px 60px 60px 12px}
 #accueil .question .vivant{color:#C65316;font-weight:900;font-size:1.3em;line-height:1}
 
-/* Bandeau discret : la rivière dans la brume */
-.brume{margin:0 0 70px;max-width:850px;margin-inline:auto}
-.brume img{display:block;width:100%;height:clamp(110px,18vw,190px);object-fit:cover;object-position:50% 38%;border-radius:70px 12px 70px 12px}
-@media(max-width:700px){.brume{margin-bottom:48px}.brume img{border-radius:40px 10px 40px 10px}}
-
 /* « plus jamais travailler » et son explication restent collées */
 #qui-je-suis .prose .impact-17{margin-bottom:14px}
 #qui-je-suis .prose .impact-17+.bio-line{margin-left:0;max-width:40ch;font-weight:600}

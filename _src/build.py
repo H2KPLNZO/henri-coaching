@@ -136,7 +136,8 @@ def page(key, path, title, desc, content, script="", noindex=False, ident=None):
               % (BASE, BASE, '"' + desc.replace('"', '\\"') + '"', LINKEDIN))
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     # l'accueil n'a pas d'en-tête (choix d'Henri) ; les autres pages gardent le nom et le bouton
-    entete = ""  # plus de bandeau (nom + bouton) en haut des pages : décision d'Henri du 17/12
+    # plus de bandeau (nom + bouton) en haut des pages, décision d'Henri du 17/12 ; un simple retour à l'accueil
+    entete = "" if key == "accueil" else '<nav class="retour"><a href="/">← Accueil</a></nav>\n'
     preload = '<link rel="preload" as="image" href="/img/henri-qui-je-suis.webp" fetchpriority="high">\n' if key == "accueil" else ""
     return f"""<!doctype html>
 <html lang="fr">

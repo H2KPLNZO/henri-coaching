@@ -100,3 +100,8 @@ header .cta{animation:none}
 #qui-je-suis .prose .impact-15 .mot.r{color:#B95B43}
 #qui-je-suis .prose .impact-15 .mot.e{color:#2949C7}
 #qui-je-suis .prose .impact-17{font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.15;transform:rotate(-1deg);margin:34px 0 14px;max-width:20ch}
+
+/* Retour à l'accueil en haut des pages (remplace le bandeau, 17/12) */
+.retour{max-width:1220px;margin:auto;padding:18px 5vw 0;font-weight:750;font-size:15px}
+.retour a{text-decoration:none;color:#2949C7}
+.retour a:hover{text-decoration:underline}

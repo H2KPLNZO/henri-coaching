@@ -218,7 +218,7 @@ def page(key, path, title, desc, content, script="", noindex=False):
 <main>
 {content}
 </main>
-<footer><div class="wrap"><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut · À Montpellier et à distance</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<footer><div class="wrap"><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
 {script}</body>
 </html>
 """

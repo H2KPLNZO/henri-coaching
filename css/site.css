@@ -103,13 +103,16 @@ img{max-width:100%}
 header{padding-bottom:0}
 header .cta{animation:none}
 
-/* Question finale : montée typographique (tailles de référence sur téléphone : 26, 29, 32, 35 px) */
-#accueil .question p{letter-spacing:-.03em;line-height:1.2}
-#accueil .question p:nth-child(1){font-size:clamp(26px,3.2vw,40px);font-weight:400;color:#242830}
-#accueil .question p:nth-child(2){font-size:clamp(29px,3.6vw,46px);font-weight:400;color:#2949C7}
-#accueil .question p:nth-child(3){font-size:clamp(32px,4vw,52px);font-weight:750;color:#242830}
-#accueil .question p:nth-child(4){font-size:clamp(35px,4.4vw,58px);font-weight:750;border-radius:60px 60px 60px 12px}
-#accueil .question .vivant{color:#C65316;font-weight:900;font-size:1.3em;line-height:1}
+/* Question finale (version du 17/12 au soir, tailles de référence sur téléphone) */
+#accueil .question p{letter-spacing:-.02em;line-height:1.22;margin:0 0 20px}
+#accueil .question p:nth-child(1){font-size:clamp(24px,3vw,38px);font-weight:400;color:#242830}
+#accueil .question p:nth-child(1) strong{display:block;font-size:clamp(26px,3.2vw,40px);font-weight:750;margin-bottom:22px}
+#accueil .question p:nth-child(1) span{display:block;max-width:15em}
+#accueil .question p:nth-child(2){font-size:clamp(26px,3.3vw,42px);font-weight:400;color:#2949C7;max-width:11em}
+#accueil .question p:nth-child(3){font-size:clamp(30px,3.9vw,50px);font-weight:750;color:#242830;letter-spacing:-.035em;max-width:11em;margin-bottom:8px}
+#accueil .question p:nth-child(4){font-size:clamp(30px,3.9vw,50px);font-weight:750;letter-spacing:-.045em;line-height:1.15;border-radius:36px;padding:12px 22px 14px;margin:0 -12px 28px;transform:rotate(-1.5deg)}
+#accueil .question .nb{white-space:nowrap;display:inline-block}
+#accueil .question .vivant{color:#C65316;font-weight:900;font-size:1.35em;line-height:1}
 
 /* « plus jamais travailler » et son explication restent collées */
 #qui-je-suis .prose .impact-17{margin-bottom:14px}

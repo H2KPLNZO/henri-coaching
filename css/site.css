@@ -209,3 +209,4 @@ header .cta{animation:none}
 /* #outils est maintenant un bloc dans la page : mêmes règles que quand c'était l'identifiant de la page */
 .en-savoir{margin-top:18px;font-size:15px}
 .en-savoir a{color:#2949C7;text-decoration:underline;text-underline-offset:3px}
+.inner h2.suite{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.05;margin:56px 0 26px}

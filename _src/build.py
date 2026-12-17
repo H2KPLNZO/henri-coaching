@@ -111,24 +111,30 @@ def erreur(motifs):
 <section class="end"><a class="cta" href="/contact">On en parle ? · 30 min</a>   <a href="/">← Retour à l'accueil</a></section></main>"""
 
 def methode(corps):
-    """« Ma méthode » : « Comment ça se passe » et « Les outils » réunis, sans texte nouveau.
-    Ordre : les quatre étapes, les outils et la matrice, puis le concret et les tarifs."""
+    """« Ma méthode » : « Comment ça se passe » et « Les outils » réunis.
+    Ordre donné par Henri (17/12) : les 30 minutes, l'Entretien Entreprenance, puis le bilan, les envies,
+    les outils ; les tarifs à la fin. Seul ajout : le titre « L'accompagnement » avant les quatre étapes."""
     c, o = corps["comment-ca-se-passe"], corps["outils"]
-    fin = '<section class="end">'
-    coupe = '<section class="story concret">'
-    assert c.count(coupe) == 1 and c.count(fin) == 1 and o.count(fin) == 1
-    haut, bas = c[:c.index(coupe)], c[c.index(coupe):c.index(fin)]
+    fin, etapes, concret, tarifs = '<section class="end">', '<ol class="chemin">', '<section class="story concret">', '<div class="pricing">'
+    for x in (fin, etapes, concret, tarifs):
+        assert c.count(x) == 1, x
+    assert c.index(etapes) < c.index(concret) < c.index(tarifs) < c.index(fin) and o.count(fin) == 1
+    tete = c[:c.index(etapes)]
+    quatre = c[c.index(etapes):c.index(concret)]
+    debut = c[c.index(concret):c.index(tarifs)]
+    prix = c[c.index(tarifs):c.index(fin)]
     pied = c[c.index(fin):]
     a = '<div class="pagehead"><span>Le chemin</span>'
-    assert haut.count(a) == 1
-    haut = haut.replace(a, '<div class="pagehead"><span>Ma méthode</span>')
+    assert tete.count(a) == 1
+    tete = tete.replace(a, '<div class="pagehead"><span>Ma méthode</span>')
     o = o[:o.index(fin)]
     o = re.sub(r'^<main class="inner">', '', re.sub(r'<svg[^>]*class="motifs".*?</svg>', '', o, count=1, flags=re.S))
     t = re.search(r'<div class="pagehead"><span>(.*?)</span><h1>(.*?)</h1></div>', o)
     o = o.replace(t.group(0), f'<div class="pagehead"><span>{t.group(1)}</span><h2 class="titre">{t.group(2)}</h2></div>')
     for interdit in ("data:image", 'href="#', "atelier graphique", "vercel.live"):
         assert interdit not in c + o, interdit
-    return f'{haut}<div id="outils">{o}</div>{bas}{pied}'
+    return (f'{tete}{debut}<h2 class="suite">L\'accompagnement</h2>{quatre}'
+            f'<div id="outils">{o}</div>{prix}{pied}')
 
 def situation(vue, motifs):
     """Une ancienne page de situation, rhabillée avec les classes du design graphique (textes inchangés)."""

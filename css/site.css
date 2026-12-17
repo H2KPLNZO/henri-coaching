@@ -152,3 +152,31 @@ header .cta{animation:none}
 .situation .scn{padding-left:1.1em}
 .situation .scn li{margin-bottom:12px}
 @media(max-width:700px){#qui-je-suis .biohero{gap:26px;margin-bottom:44px}}
+
+/* Pictos sur le chemin et sur l'entretien */
+.chemin .num.picto .line-icon{width:28px;height:28px}
+.chemin .step-index{display:block}
+.chemin.durees li{grid-template-columns:44px minmax(0,1fr);gap:14px}
+.chemin.durees li:before{display:none}
+.chemin.durees:before{left:21px;top:22px}
+.chemin.durees .picto{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fffdf7;border:2px solid #B95B43;color:#B95B43;position:relative}
+.chemin.durees .picto .line-icon{width:24px;height:24px;margin:0}
+
+/* Accompagnement : tarif horaire selon qui paie */
+.quipaie{padding:8px 0 0;margin:0}
+.quipaie label{display:inline-flex;margin:8px 8px 8px 0;padding:10px 16px;border-radius:100px}
+.quipaie .tarif{display:none;font-size:clamp(20px,2.6vw,26px);margin:12px 0 0}
+.quipaie .tarif b{color:#2949C7;font-size:1.25em}
+.quipaie:has(input[value="entreprise"]:checked) .t-entreprise,.quipaie:has(input[value="toi"]:checked) .t-toi{display:block}
+@supports not selector(:has(*)){.quipaie .tarif{display:block}}
+
+/* Matrice : les couleurs de l'ancienne (vert, bleu, or, rouge) */
+.matrix article{--zc:#888;border:1px solid color-mix(in srgb,var(--zc) 55%,transparent);background:color-mix(in srgb,var(--zc) 12%,#fffdf7);border-radius:12px}
+.matrix article[data-zone="genie"]{--zc:#3E9B6A}
+.matrix article[data-zone="investment"]{--zc:#4A7FC1}
+.matrix article[data-zone="excellence"]{--zc:#C9962B}
+.matrix article[data-zone="exhaustion"]{--zc:#C65151}
+.matrix article h3{color:color-mix(in srgb,var(--zc) 80%,#242830);margin:0 0 6px}
+.matrix article.selected{border:2px solid var(--zc);background:color-mix(in srgb,var(--zc) 30%,#fffdf7);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--zc) 25%,transparent)}
+.matrix article.dim{opacity:.6}
+#matrix-help{font-weight:750;color:#2949C7}

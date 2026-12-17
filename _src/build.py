@@ -176,7 +176,7 @@ def page(key, path, title, desc, content, script="", noindex=False, ident=None):
     ld = ""
     if key == "accueil":
         ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService",'
-              '"name":"Henri de Capèle, coach de dirigeants et d\'entrepreneurs","url":"%s/","image":"%s/portrait.webp",'
+              '"name":"Henri de Capèle, coach de dirigeants et d\'entrepreneurs","url":"%s/","image":"%s/img/henri-portrait.jpg",'
               '"description":%s,"areaServed":["Montpellier","France"],'
               '"address":{"@type":"PostalAddress","addressLocality":"Montpellier","addressCountry":"FR"},'
               '"founder":{"@type":"Person","name":"Henri de Capèle","jobTitle":"Coach","sameAs":["%s"]}}</script>\n'

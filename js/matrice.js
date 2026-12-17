@@ -1,13 +1,14 @@
 (function(){
-  var st={envie:null,bal:null};
-  var zones={"oui-plus":["z-genie","Zone de génie : je garde."],"non-plus":["z-excellence","Zone d'excellence : je transmets."],"oui-moins":["z-investissement","Zone d'investissement : je fais ou je collabore, selon ma réserve."],"non-moins":["z-epuisement","Zone d'épuisement : je me sépare."]};
-  var res=document.getElementById("result");
-  document.querySelectorAll(".seg button").forEach(function(b){
-    b.addEventListener("click",function(){
-      st[b.dataset.k]=b.dataset.v;
-      document.querySelectorAll('.seg button[data-k="'+b.dataset.k+'"]').forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-      document.querySelectorAll(".zone").forEach(function(z){z.classList.remove("on")});
-      if(st.envie&&st.bal){var z=zones[st.envie+"-"+st.bal];document.getElementById(z[0]).classList.add("on");res.textContent=z[1];}
+  var zones={"yes-yes":["genie","Zone de génie : je garde."],"no-yes":["excellence","Zone d'excellence : je transmets."],"yes-no":["investment","Zone d'investissement : je fais ou je collabore, selon ma réserve."],"no-no":["exhaustion","Zone d'épuisement : je me sépare."]};
+  var aide=document.getElementById("matrix-help");
+  function maj(){
+    var e=document.querySelector('input[name="envie"]:checked'),b=document.querySelector('input[name="energie"]:checked');
+    if(!e||!b)return;
+    var z=zones[e.value+"-"+b.value];
+    document.querySelectorAll(".matrix article").forEach(function(a){
+      var on=a.dataset.zone===z[0];a.classList.toggle("selected",on);a.classList.toggle("dim",!on);
     });
-  });
+    aide.textContent=z[1];
+  }
+  document.querySelectorAll('input[name="envie"],input[name="energie"]').forEach(function(i){i.addEventListener("change",maj)});
 })();

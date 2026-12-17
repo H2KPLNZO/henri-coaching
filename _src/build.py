@@ -41,7 +41,7 @@ PAGES = {
     "autres": ("/les-autres-d-abord", "Je pense d'abord aux autres" + SUFFIX,
         "Tu relis un mail six fois avant de l'envoyer. Tu réponds « ce que tu veux ». Ensemble, on prend le temps d'écouter ce dont tu as envie, et on regarde où tu voudrais poser une limite."),
     "methode": ("/ma-methode", "Ma méthode : comment ça se passe, les outils, les tarifs" + SUFFIX,
-        "Comment ça se passe avec moi : le bilan, tes envies, par quoi commencer, tes outils. Quatre mots qu'on utilisera ensemble, une matrice de décision à essayer, et les tarifs."),
+        "Comment ça se passe avec moi : ton bilan, tes envies, tes engagements, tes outils. Quatre mots qu'on utilisera ensemble, une matrice de décision à essayer, et les tarifs."),
     "qui": ("/qui-je-suis", "Qui je suis" + SUFFIX,
         "Entrepreneur et coach d'entrepreneurs. Pendant 25 ans, ma passion, c'était l'innovation et les nouvelles technologies. Ma méthode : je pars de ton énergie. À Montpellier et à distance."),
     "contact": ("/contact", "On en parle ? 30 minutes, offertes et sans engagement" + SUFFIX,

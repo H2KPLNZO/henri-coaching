@@ -25,6 +25,11 @@
       "source": "/comment-ca-se-passe",
       "destination": "/ma-methode",
       "permanent": true
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/henridecapele",
+      "permanent": false
     }
   ],
   "rewrites": [

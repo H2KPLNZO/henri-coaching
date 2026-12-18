@@ -174,6 +174,7 @@ def situation(vue, motifs):
 PARTAGE = {
     "qui": ("/img/partage-qui-je-suis-2.jpg", "Tout va bien. Et pourtant, je ne suis pas heureux. Qui je suis, Henri de Capèle."),
     "methode": ("/img/partage-ma-methode-2.jpg", "Je suis crevé. Même le Berocca ne marche plus. Ma méthode, Henri de Capèle."),
+    "contact": ("/img/partage-contact.jpg", "On en parle ? 30 minutes, offertes et sans engagement. Prendre rendez-vous, Henri de Capèle."),
     "outils": ("/img/partage-outils-2.jpg", "J'ai plus envie. C'est grave, docteur ? Mes outils, Henri de Capèle."),
 }
 PARTAGE_DEFAUT = ("/img/partage.jpg", "Une rivière dans la brume. Tu te sens fatigué. Tu t'ennuies. Henri de Capèle, entrepreneur et coach.")

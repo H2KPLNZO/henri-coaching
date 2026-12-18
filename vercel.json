@@ -25,11 +25,6 @@
       "source": "/comment-ca-se-passe",
       "destination": "/ma-methode",
       "permanent": true
-    },
-    {
-      "source": "/outils",
-      "destination": "/ma-methode#outils",
-      "permanent": true
     }
   ],
   "rewrites": [

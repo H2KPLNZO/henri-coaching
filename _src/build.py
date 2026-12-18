@@ -170,8 +170,18 @@ def situation(vue, motifs):
 </section>
 <section class="end"><a class="cta" href="/contact">On en parle ? · 30 min</a>   <a href="/">← Retour à l'accueil</a></section></main>"""
 
-def page(key, path, title, desc, content, script="", noindex=False, ident=None):
-    canon = BASE + path
+# image de partage propre à une page (cartes de la Sélection LinkedIn, 18/12) ; sinon la rivière
+PARTAGE = {
+    "qui": ("/img/partage-qui-je-suis.jpg", "Tout va bien. Et je ne suis pas heureux. Qui je suis, Henri de Capèle."),
+    "methode": ("/img/partage-ma-methode.jpg", "Je suis fatigué. Et je ne comprends pas pourquoi. Ma méthode, Henri de Capèle."),
+    "outils": ("/img/partage-outils.jpg", "J'ai plus envie. Mes outils, Henri de Capèle."),
+}
+PARTAGE_DEFAUT = ("/img/partage.jpg", "Une rivière dans la brume. Tu te sens fatigué. Tu t'ennuies. Henri de Capèle, entrepreneur et coach.")
+
+def page(key, path, title, desc, content, script="", noindex=False, ident=None, partage=None, canon_path=None):
+    canon = BASE + (canon_path or path)
+    og_url = BASE + path
+    img, img_alt = PARTAGE.get(partage or key, PARTAGE_DEFAUT)
     e = lambda t: html.escape(t, quote=True)
     ld = ""
     if key == "accueil":
@@ -200,11 +210,11 @@ def page(key, path, title, desc, content, script="", noindex=False, ident=None):
 <meta property="og:site_name" content="Henri de Capèle, coach">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{canon}">
-<meta property="og:image" content="{BASE}/img/partage.jpg">
+<meta property="og:url" content="{og_url}">
+<meta property="og:image" content="{BASE}{img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Une rivière dans la brume. Tu te sens fatigué. Tu t'ennuies. Henri de Capèle, entrepreneur et coach.">
+<meta property="og:image:alt" content="{e(img_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png">
@@ -250,6 +260,11 @@ def main():
     path, title, desc = PAGES["methode"]
     write("ma-methode/index.html", page("methode", path, title, desc, methode(corps),
           '<script src="/js/matrice.js" defer></script>\n', ident="ma-methode"))
+    # /outils : la même page, ouverte sur les outils, avec son image de partage (carte LinkedIn « Mes outils »)
+    write("outils/index.html", page("methode", "/outils", "Mes outils : l'énergie, la réserve, la boussole, la balance" + SUFFIX,
+          "Quatre mots qu'on utilisera ensemble, et une matrice de décision à essayer sur une activité de ta semaine.", methode(corps),
+          '<script src="/js/matrice.js" defer></script>\n<script>if(!location.hash)location.replace("#outils")</script>\n',
+          ident="ma-methode", partage="outils", canon_path="/ma-methode"))
 
     for key in SITUATIONS:
         path, title, desc = PAGES[key]

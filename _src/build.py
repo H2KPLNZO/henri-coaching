@@ -172,7 +172,7 @@ def situation(vue, motifs):
 
 # image de partage propre à une page (cartes de la Sélection LinkedIn, 18/12) ; sinon la rivière
 PARTAGE = {
-    "qui": ("/img/partage-qui-je-suis.jpg", "Tout va bien. Et je ne suis pas heureux. Qui je suis, Henri de Capèle."),
+    "qui": ("/img/partage-qui-je-suis-2.jpg", "Tout va bien. Et pourtant, je ne suis pas heureux. Qui je suis, Henri de Capèle."),
     "methode": ("/img/partage-ma-methode.jpg", "Je suis fatigué. Et je ne comprends pas pourquoi. Ma méthode, Henri de Capèle."),
     "outils": ("/img/partage-outils.jpg", "J'ai plus envie. Mes outils, Henri de Capèle."),
 }

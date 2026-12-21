@@ -131,3 +131,11 @@ header .cta{animation:none}
 .frise .entretien details[open] summary:before{content:"−"}
 
 .frise .question-ee{font-size:1.35em;font-weight:750;font-style:italic;color:#2949C7;line-height:1.25;margin:14px 0 10px}
+
+/* page « Le conseil » (21/12) */
+.conseil .pagehead h1{max-width:none;font-size:clamp(30px,8.4vw,76px)}
+.conseil .charnieres{font-size:clamp(21px,3vw,30px);line-height:1.25;font-weight:750;letter-spacing:-.03em;margin:18px 0 0}
+.conseil .charnieres span{font-size:.72em;font-weight:500;letter-spacing:-.01em;color:#B95B43}
+.conseil .metier{border-top:2px solid #242830;border-bottom:2px solid #242830;padding:22px 0}
+.conseil .metier-texte{font-size:clamp(19px,2.4vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.02em;max-width:42ch}
+.conseil .metier-texte em{font-style:normal;color:#B95B43}

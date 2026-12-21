@@ -44,6 +44,8 @@ PAGES = {
         "Comment ça se passe avec moi : ton bilan, tes envies, tes engagements, tes outils. Quatre mots qu'on utilisera ensemble, une matrice de décision à essayer, et les tarifs."),
     "qui": ("/qui-je-suis", "Qui je suis" + SUFFIX,
         "Entrepreneur et coach d'entrepreneurs. Pendant 25 ans, ma passion, c'était l'innovation et les nouvelles technologies. Ma méthode : je pars de ton énergie. À Montpellier et à distance."),
+    "conseil": ("/conseil", "Le conseil : industriel ou artisanal, intégrer ou sous-traiter, vendre ou déléguer" + SUFFIX,
+        "Les moments charnières de ta boîte. Il y a mille façons pertinentes de répondre à un même problème : explorer ces possibilités avec toi pour trouver celle qui te correspond."),
     "contact": ("/contact", "On en parle ? 30 minutes, offertes et sans engagement" + SUFFIX,
         "Choisis un créneau de 30 minutes, au téléphone ou en visio, pour parler de ce qui t'amène. Offert et sans engagement."),
 }
@@ -104,6 +106,15 @@ Cal("init", "rdv", {{origin: "https://app.cal.com"}});
 <p>Tu préfères m'écrire deux lignes d'abord ? <a href="{LINKEDIN}" target="_blank" rel="noopener">Écris-moi sur LinkedIn</a>.</p>
 </section>
 <section class="end"><a href="/">← Retour à l'accueil</a></section></main>"""
+
+def conseil(motifs):
+    """Page « Le conseil » (21/12) : pour l'instant seulement le haut validé mot à mot avec Henri.
+    Méthode, domaines, histoires et tarif attendent sa relecture (brouillon hors dépôt)."""
+    return f"""<main class="inner conseil">{motifs}<div class="pagehead"><span>Le conseil</span><h1>Industriel ou artisanal&nbsp;?<br>Intégrer ou sous&#8209;traiter&nbsp;?<br>Vendre ou déléguer&nbsp;?</h1>
+<p class="charnieres">Ce que je préfère, ce sont les moments charnières de ta boîte <span>(et les tiens aussi, peut-être&nbsp;?)</span>.</p></div>
+<section class="story metier"><p class="metier-texte">Il y a mille façons pertinentes de répondre à un même problème.<br>Explorer ces possibilités avec toi pour trouver celle qui te correspond, à toi, à ta boîte, à tes clients et à tes collaborateurs.<br><em>Ça, c'est mon métier.</em></p>
+<p>Depuis 25 ans en tant qu'entrepreneur, et depuis 5 ans aussi en conseil.</p></section>
+<section class="end"><a class="cta" href="/contact">On en parle ? · 30 min</a>   <a href="/">← Retour à l'accueil</a></section></main>"""
 
 def erreur(motifs):
     return f"""<main class="inner">{motifs}<div class="pagehead"><span>Page introuvable</span><h1>Cette page n'existe pas, ou n'existe plus.</h1></div>
@@ -270,6 +281,9 @@ def main():
     for key in SITUATIONS:
         path, title, desc = PAGES[key]
         write(path.strip("/") + "/index.html", page(key, path, title, desc, situation(anciennes[key], motifs), ident="situation"))
+
+    path, title, desc = PAGES["conseil"]
+    write("conseil/index.html", page("conseil", path, title, desc, conseil(motifs)))
 
     path, title, desc = PAGES["contact"]
     write("contact/index.html", page("contact", path, title, desc, contact(None, motifs)))

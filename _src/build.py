@@ -41,7 +41,7 @@ PAGES = {
     "autres": ("/les-autres-d-abord", "Je pense d'abord aux autres" + SUFFIX,
         "Tu relis un mail six fois avant de l'envoyer. Tu réponds « ce que tu veux ». Ensemble, on prend le temps d'écouter ce dont tu as envie, et on regarde où tu voudrais poser une limite."),
     "methode": ("/ma-methode", "Ma méthode : comment ça se passe, les outils, les tarifs" + SUFFIX,
-        "Comment ça se passe avec moi : ton bilan, tes envies, tes engagements, tes outils. Quatre mots qu'on utilisera ensemble, une matrice de décision à essayer, et les tarifs."),
+        "Comment ça se passe avec moi : ton bilan, tes envies, tes engagements, tes outils. Quatre outils qu'on utilisera ensemble, une matrice de décision à essayer, et les tarifs."),
     "qui": ("/qui-je-suis", "Qui je suis" + SUFFIX,
         "Entrepreneur et coach d'entrepreneurs. Pendant 25 ans, ma passion, c'était l'innovation et les nouvelles technologies. Ma méthode : je pars de ton énergie. À Montpellier et à distance."),
     "conseil": ("/conseil", "Le conseil : industriel ou artisanal, intégrer ou sous-traiter, vendre ou déléguer" + SUFFIX,
@@ -274,7 +274,7 @@ def main():
           '<script src="/js/matrice.js" defer></script>\n', ident="ma-methode"))
     # /outils : la même page, ouverte sur les outils, avec son image de partage (carte LinkedIn « Mes outils »)
     write("outils/index.html", page("methode", "/outils", "Mes outils : l'énergie, la réserve, la boussole, la balance" + SUFFIX,
-          "Quatre mots qu'on utilisera ensemble, et une matrice de décision à essayer sur une activité de ta semaine.", methode(corps),
+          "Quatre outils qu'on utilisera ensemble, et une matrice de décision à essayer sur une activité de ta semaine.", methode(corps),
           '<script src="/js/matrice.js" defer></script>\n<script>if(!location.hash)location.replace("#outils")</script>\n',
           ident="ma-methode", partage="outils", canon_path="/ma-methode"))
 

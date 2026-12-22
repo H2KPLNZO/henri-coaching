@@ -139,3 +139,5 @@ header .cta{animation:none}
 .conseil .metier{border-top:2px solid #242830;border-bottom:2px solid #242830;padding:22px 0}
 .conseil .metier-texte{font-size:clamp(19px,2.4vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.02em;max-width:42ch}
 .conseil .metier-texte em{font-style:normal;color:#B95B43}
+
+#accueil .end p.aussi-conseil{font-size:17px;font-weight:500;letter-spacing:0;margin:22px 0 0}

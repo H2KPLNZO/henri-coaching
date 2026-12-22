@@ -237,7 +237,7 @@ def page(key, path, title, desc, content, script="", noindex=False, ident=None, 
 {entete}<div id="{ident or key}">
 {content}
 </div>
-<footer><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span></footer>
+<footer><span>Henri de Capèle · entrepreneur et coach, certifié Entreprenance Institut</span><span><a href="/mentions-legales">Mentions légales</a>{"" if (ident or key) == "accueil" else f' · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>'}</span></footer>
 {script}</body>
 </html>
 """

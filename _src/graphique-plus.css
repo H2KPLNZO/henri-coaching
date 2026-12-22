@@ -141,3 +141,4 @@ header .cta{animation:none}
 .conseil .metier-texte em{font-style:normal;color:#B95B43}
 
 #accueil .end p.aussi-conseil{font-size:17px;font-weight:500;letter-spacing:0;margin:22px 0 0}
+#accueil .question .li-rassure{display:inline-flex;vertical-align:middle;margin-left:18px;padding:6px;color:#A2968A;transition:color .2s}#accueil .question .li-rassure:hover{color:#2949C7}

@@ -108,13 +108,25 @@ Cal("init", "rdv", {{origin: "https://app.cal.com"}});
 <section class="end"><a href="/">← Retour à l'accueil</a></section></main>"""
 
 def conseil(motifs):
-    """Page « Le conseil » (21/12) : pour l'instant seulement le haut validé mot à mot avec Henri.
-    Méthode, domaines, histoires et tarif attendent sa relecture (brouillon hors dépôt)."""
+    """Page « Le conseil » : version 2 retravaillée avec Henri et GPT (23/12), mise en ligne à sa demande pour la voir en vrai."""
+    seb = """<blockquote class="temoin-court">« Sans ton soutien, ça aurait été beaucoup plus dur, plus long et avec plus de casse humaine et financière. »<b>Sébastien, entrepreneur, auteur et conférencier</b></blockquote>"""
     return f"""<main class="inner conseil">{motifs}<div class="pagehead"><span>Le conseil</span><h1>Industriel ou artisanal&nbsp;?<br>Intégrer ou sous&#8209;traiter&nbsp;?<br>Vendre ou déléguer&nbsp;?</h1>
 <p class="charnieres">Ce que je préfère, ce sont les moments charnières de ta boîte <span>(et les tiens aussi, peut-être&nbsp;?)</span>.</p></div>
-<section class="story metier"><p class="metier-texte">Il y a mille façons pertinentes de répondre à un même problème.<br>Explorer ces possibilités avec toi pour trouver celle qui te correspond, à toi, à ta boîte, à tes clients et à tes collaborateurs.<br><em>Ça, c'est mon métier.</em></p>
+<section class="story metier"><p class="metier-texte"><span>Il y a mille façons pertinentes de répondre à un même problème.</span><span>Explorer ces possibilités avec toi pour trouver celle qui te correspond, à toi, à ta boîte, à tes clients et à tes collaborateurs.</span><em>Ça, c'est mon métier.</em></p>
 <p>Depuis 25 ans en tant qu'entrepreneur, et depuis 5 ans aussi en conseil.</p></section>
-<section class="end"><a class="cta" href="/contact">On en parle ? · 30 min</a>   <a href="/">← Retour à l'accueil</a></section></main>"""
+<section class="story entendu"><h2>Parfois, le premier rendez-vous commence comme ça.</h2>
+<p>« Il faut que quelque chose change. Mais je ne sais pas quoi. »</p><p>« Entre associés, on ne s'est jamais vraiment dit ce qu'on voulait. »</p><p>« J'ai l'impression de bosser pour mes salariés. »</p></section>
+<section class="story decisions"><h2>Trois décisions</h2><div class="cas">
+<article><h3>S'associer</h3><p>On a mis à plat ce que chacun attendait, puis bâti un plan d'action pour s'associer.</p>
+<details><summary>Comment on a fait</summary><p>J'ai rencontré les associés séparément, puis ensemble. On a écrit ce que chacun attendait, on a confronté, on a développé. On a fait plusieurs réunions individuelles et collectives pour trouver ce qui les rassemblait et ce qui les divisait, et ce que chacun apportait à la relation. Ensuite, on a mis en place un plan d'action concret pour aboutir à l'association.</p><p class="res">Ils sont allés voir leurs conseils avec un projet structuré qui leur ressemble.</p></details></article>
+<article><h3>Réduire la voilure</h3><p>Il passait ses journées à gérer, et avait l'impression de bosser pour ses salariés. Il a réduit son activité pour revenir à son métier.</p><p class="res">Un an après, il gagne plus et passe beaucoup plus de temps avec ses enfants.</p>
+<details><summary>Comment on a fait</summary><p>On a posé toutes les pistes, gardé celles dont il avait envie, et comparé ce que chacune lui coûterait et lui rapporterait. Puis on a fait un plan d'action pour celle qu'il a choisie, et je l'ai accompagné jusqu'au bout, entretiens avec ses salariés compris.</p>{seb}</details></article>
+<article><h3>Sortir d'une situation intenable</h3><p>La situation était devenue intenable, pour elle et pour son équipe. On a préparé un plan d'action pour en sortir.</p>
+<details><summary>Comment on a fait</summary><p>On a listé les liens à dénouer et décidé dans quel ordre. Le plan est resté discret jusqu'au bon moment. Quand la pression est montée, on a tenu bon.</p><p class="res">Aujourd'hui, c'est fini, et elle se sent libérée.</p></details></article></div></section>
+<section class="story comment"><h2>Comment je travaille</h2><p>Tu me racontes ce qui t'amène.</p><p>Si ça concerne tes associés ou ton équipe, je les écoute aussi.</p><p>Quand on compare deux options, on regarde aussi ce qu'elles vont changer dans tes semaines et pour ton équipe.</p><p><b>On fait un plan d'action. Si tu veux, je t'aide à le mettre en œuvre.</b></p>
+<p class="aussi">On peut aussi travailler sur <b>ta croissance</b>, <b>ton marché</b>, ou <b>le prix de tes missions</b> quand tu es freelance.</p></section>
+<section class="story temoin"><blockquote>« Il m'a aidée à diagnostiquer la situation, à acter des choix et à en assumer la responsabilité. »</blockquote><b>Laura G., fondatrice d'une école d'art</b><details><summary>Lire tout son message</summary><p>« Henri m'a accompagnée dans un moment que j'ai surnommé le « tsunami ». J'ai dû prendre une décision professionnelle et personnelle quasiment vitale mais qui s'est avérée très impactante pour moi sur les plans émotionnel, logistique, managérial, financier, juridique. Il a été d'une grande écoute et présent à tous moments du process de décision et d'action. Il m'a aidée à diagnostiquer la situation, à acter des choix (alors que ma carte mentale créait des dizaines de scenari) et à en assumer la responsabilité. Il m'a donné de la force, de la douceur aussi et m'a amenée à questionner mes moteurs d'action et mes différents biais. Son accompagnement a été une nécessité pendant cette phase de ma vie. »</p></details></section>
+<section class="end"><a class="cta" href="/contact">On en parle ? · 30 min</a><p class="tarif-conseil">Entreprises : 250 à 350 € HT de l'heure.<br>Freelances et indépendants : 150 à 210 € HT de l'heure.</p><a href="/">← Retour à l'accueil</a></section></main>"""
 
 def erreur(motifs):
     return f"""<main class="inner">{motifs}<div class="pagehead"><span>Page introuvable</span><h1>Cette page n'existe pas, ou n'existe plus.</h1></div>

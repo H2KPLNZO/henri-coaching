@@ -239,3 +239,14 @@ header .cta{animation:none}
 
 #accueil .end p.aussi-conseil{font-size:17px;font-weight:500;letter-spacing:0;margin:22px 0 0}
 #accueil .question .li-rassure{display:inline-flex;vertical-align:middle;margin-left:18px;padding:6px;color:#A2968A;transition:color .2s}#accueil .question .li-rassure:hover{color:#2949C7}
+
+.conseil .metier-texte span,.conseil .metier-texte em{display:block;margin:0 0 14px}.conseil .metier-texte em{margin:0}
+.conseil .entendu p{font-size:clamp(21px,3vw,30px);line-height:1.28;font-weight:700;letter-spacing:-.02em;margin:0 0 12px}.conseil .entendu p:nth-of-type(1){color:#B95B43;font-size:clamp(25px,3.6vw,38px)}
+.conseil .cas{display:grid;gap:16px}.conseil .cas article{padding:20px 22px;border-radius:8px;background:#fffdf7}.conseil .cas article:nth-child(1){background:#E8CDA5;border-radius:40px 8px 8px 8px}.conseil .cas article:nth-child(2){border-left:5px solid #B95B43}.conseil .cas article:nth-child(3){border:2px solid #2949C7}
+.conseil .cas h3{font-size:clamp(21px,2.6vw,28px);margin:0 0 6px;letter-spacing:-.02em}.conseil .cas p{margin:0 0 6px}.conseil .res{font-weight:750;color:#2949C7}
+.conseil details{margin-top:10px}.conseil summary{cursor:pointer;list-style:none;font-weight:750;color:#2949C7;font-size:15px;text-decoration:none}.conseil summary::-webkit-details-marker{display:none}
+.conseil summary:before{content:'+';display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:2px solid #2949C7;margin-right:8px;font-size:17px;line-height:1}.conseil details[open] summary:before{content:'–'}.conseil details p{margin:10px 0 0}
+.conseil .temoin-court{margin:12px 0 0;padding-left:12px;border-left:3px solid #B95B43;font-style:italic}.conseil .temoin-court b{display:block;font-style:normal;font-size:14px;margin-top:4px}
+.conseil .comment p{margin:0 0 8px}.conseil .aussi{margin-top:22px!important}
+.conseil .temoin{background:#fffdf7;border-radius:8px;padding:22px}.conseil .temoin blockquote{margin:0 0 8px;font-size:clamp(19px,2.4vw,24px);line-height:1.4}.conseil .temoin>b{font-size:14px}
+.conseil .end{display:flex;flex-direction:column;align-items:center;gap:16px}.conseil .tarif-conseil{font-size:15px!important;font-weight:400!important;letter-spacing:0!important;margin:0}

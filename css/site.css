@@ -252,3 +252,4 @@ header .cta{animation:none}
 .conseil .end{display:flex;flex-direction:column;align-items:center;gap:16px}.conseil .tarif-conseil{font-size:15px!important;font-weight:400!important;letter-spacing:0!important;margin:0}
 
 .conseil details p.etape{margin:16px 0 0}.conseil p.etape b,.conseil p.etape span{display:block}.conseil p.etape span{margin-top:4px}
+.conseil .comment p.casquettes{margin-top:18px;padding-left:14px;border-left:3px solid #E8CDA5}

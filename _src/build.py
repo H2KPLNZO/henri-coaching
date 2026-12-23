@@ -112,7 +112,7 @@ def conseil(motifs):
     seb = """<blockquote class="temoin-court">« Sans ton soutien, ça aurait été beaucoup plus dur, plus long et avec plus de casse humaine et financière. »<b>Sébastien, entrepreneur, auteur et conférencier</b></blockquote>"""
     return f"""<main class="inner conseil">{motifs}<div class="pagehead"><span>Le conseil</span><h1>Industriel ou artisanal&nbsp;?<br>Intégrer ou sous&#8209;traiter&nbsp;?<br>Vendre ou déléguer&nbsp;?</h1>
 <p class="charnieres">Ce que je préfère, ce sont les moments charnières de ta boîte <span>(et les tiens aussi, peut-être&nbsp;?)</span>.</p></div>
-<section class="story metier"><p class="metier-texte"><span>Il y a mille façons pertinentes de répondre à un même problème.</span><span>Explorer ces possibilités avec toi pour trouver celle qui correspond à toi, à ta boîte, à tes clients et à tes collaborateurs.</span><em>Ça, c'est mon métier.</em></p>
+<section class="story metier"><p class="metier-texte"><span>Il y a mille façons pertinentes de répondre à un même problème.</span><span>Explorer ces possibilités avec toi pour trouver celle qui correspond le mieux à toi, à ta boîte, à tes clients et à tes collaborateurs.</span><em>Ça, c'est mon métier.</em></p>
 <p>Depuis 25 ans en tant qu'entrepreneur, et depuis 5 ans aussi en conseil.</p></section>
 <section class="story entendu"><h2>Parfois, le premier rendez-vous commence comme ça.</h2>
 <p>« Il faut que quelque chose change. Mais je ne sais pas quoi. »</p><p>« Entre associés, on ne s'est jamais vraiment dit ce qu'on voulait. »</p><p>« J'ai l'impression de bosser pour mes salariés. »</p></section>

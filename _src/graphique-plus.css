@@ -157,3 +157,4 @@ header .cta{animation:none}
 .conseil details p.etape{margin:16px 0 0}.conseil p.etape b,.conseil p.etape span{display:block}.conseil p.etape span{margin-top:4px}
 .conseil .comment p.casquettes{margin-top:18px;padding-left:14px;border-left:3px solid #E8CDA5}
 .conseil .exemple{margin:16px 0 4px;padding:4px 0 4px 14px;border-left:3px solid #E8CDA5;font-style:italic}.conseil .exemple p{margin:0 0 10px}.conseil .exemple p:last-child{margin-bottom:0;font-style:normal}
+.conseil .temoins .temoin+.temoin{margin-top:16px}

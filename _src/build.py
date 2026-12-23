@@ -115,7 +115,7 @@ def conseil(motifs):
 <section class="story metier"><p class="metier-texte"><span>Il y a mille façons pertinentes de répondre à un même problème.</span><span>Explorer ces possibilités avec toi pour trouver celle qui correspond le mieux à toi, à ta boîte, à tes clients et à tes collaborateurs.</span><em>Ça, c'est mon métier.</em></p>
 <p>Depuis 25 ans en tant qu'entrepreneur, et depuis 10 ans en conseil aussi.</p></section>
 <section class="story entendu"><h2>Parfois, le premier rendez-vous commence comme ça.</h2>
-<p>« Il faut que ça change. Je ne sais pas trop par où commencer. »</p><p>« Entre associés, on ne s'est jamais vraiment dit ce qu'on voulait. »</p><p>« J'ai l'impression de bosser pour mes salariés. »</p></section>
+<p>« Il faut que ça change, mais je ne sais pas trop par où commencer. »</p><p>« Entre associés, on ne s'est jamais vraiment dit ce qu'on voulait. »</p><p>« J'ai l'impression de bosser pour mes salariés. »</p></section>
 <section class="story decisions"><h2>Trois décisions</h2><div class="cas">
 <article><h3>S'associer</h3><p>On a mis à plat ce que chacun attendait, puis bâti un plan d'action pour s'associer.</p>
 <details><summary>Comment on a fait</summary><p>J'ai rencontré les associés séparément, puis ensemble. On a écrit ce que chacun attendait, on a confronté, on a développé. On a fait plusieurs réunions individuelles et collectives pour trouver ce qui les rassemblait et ce qui les divisait, et ce que chacun apportait à la relation. Ensuite, on a mis en place un plan d'action concret pour aboutir à l'association.</p><p class="res">Ils sont allés voir leurs conseils avec un projet structuré qui leur ressemble.</p></details></article>

@@ -109,7 +109,7 @@ Cal("init", "rdv", {{origin: "https://app.cal.com"}});
 
 def conseil(motifs):
     """Page « Le conseil » : version 2 retravaillée avec Henri et GPT (23/12), mise en ligne à sa demande pour la voir en vrai."""
-    return f"""<main class="inner conseil">{motifs}<div class="pagehead"><span>Le conseil</span><h1>Développement industriel ou artisanal&nbsp;?<br>Augmenter tes prix ou ton volume&nbsp;?<br>Intégrer ou sous&#8209;traiter&nbsp;?<br>Vendre ou déléguer&nbsp;?</h1></div>
+    return f"""<main class="inner conseil">{motifs}<div class="pagehead"><span>Le conseil</span><h1>Développement <em>industriel</em> ou <em>artisanal</em>&nbsp;?<br>Augmenter tes <em>prix</em> ou ton <em>volume</em>&nbsp;?<br><em>Intégrer</em> ou <em>sous&#8209;traiter</em>&nbsp;?<br><em>Vendre</em> ou <em>déléguer</em>&nbsp;?</h1></div>
 <section class="story metier"><p class="metier-texte"><span>Il y a mille façons pertinentes de répondre à un même problème.</span><span>Explorer ces possibilités avec toi et trouver celle qui correspond le mieux à toi, à ta boîte, à tes clients et à tes collaborateurs.</span><em>Ça, c'est mon métier.</em></p>
 <p class="charnieres">Ce que je préfère, ce sont les moments charnières de ta boîte <span>(et les tiens aussi, peut-être&nbsp;?)</span>.</p>
 <p>Depuis 25 ans en tant qu'entrepreneur, et depuis 10 ans en conseil aussi.</p>

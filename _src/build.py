@@ -111,9 +111,8 @@ def conseil(motifs):
     """Page « Le conseil » : version 2 retravaillée avec Henri et GPT (23/12), mise en ligne à sa demande pour la voir en vrai."""
     return f"""<main class="inner conseil">{motifs}<div class="pagehead"><span>Le conseil</span><h1>Développement <em>industriel</em> ou <em>artisanal</em>&nbsp;?<br>Augmenter tes <em>prix</em> ou ton <em>volume</em>&nbsp;?<br><em>Intégrer</em> ou <em>sous&#8209;traiter</em>&nbsp;?<br><em>Vendre</em> ou <em>déléguer</em>&nbsp;?</h1></div>
 <section class="story metier"><p class="metier-texte"><span>Il y a mille façons pertinentes de répondre à un même problème.</span><span>Explorer ces possibilités avec toi et trouver celle qui correspond le mieux à toi, à ta boîte, à tes clients et à tes collaborateurs.</span><em>Ça, c'est mon métier.</em></p>
-<p class="charnieres">Ce que je préfère, ce sont les moments charnières de ta boîte <span>(et les tiens aussi, peut-être&nbsp;?)</span>.</p>
 <p>Depuis 25 ans en tant qu'entrepreneur, et depuis 10 ans en conseil aussi.</p>
-<p>J'évalue avec toi tes objectifs, tes motivations, tes envies. Je construis avec toi un plan d'action concret et précis. Je peux même t'accompagner pour le réaliser.</p></section>
+<p class="charnieres">Ce que je préfère, ce sont les moments charnières de ta boîte <span>(et les tiens aussi, peut-être&nbsp;?)</span>.</p></section>
 <section class="story sujets"><p>Augmenter tes prix et tes marges, élargir ton marché, structurer ta boîte pour la croissance, t'associer.</p><p>Réduire la voilure, sortir d'une situation intenable, faire face à un problème inattendu.</p></section>
 <section class="story decisions"><h2>Trois exemples de mission</h2><div class="cas">
 <article><h3>S'associer</h3><p class="parole">« On s'entend très bien, on partage les mêmes valeurs. Il nous faut juste un pacte. »</p><p>Tu veux t'associer&nbsp;? Je travaille avec toi et chacun de tes futurs associés pour confronter vos vraies attentes et bâtir un plan d'action concret qui vous rassemble.</p>
